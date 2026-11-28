@@ -607,6 +607,10 @@ namespace FPC_CPP.Runtime
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+
+            // TEMPORARY DIAGNOSTIC START
+            Debug.Log($"[DIAGNOSTIC] PlayerController Awake() called. Component enabled={enabled}, GameObject activeInHierarchy={gameObject.activeInHierarchy}");
+            // TEMPORARY DIAGNOSTIC END
         }
 
         private void Start()
@@ -669,6 +673,10 @@ namespace FPC_CPP.Runtime
 
             EnforceCanStandUp();
             _cachedMovementDirection = GetMovementDirection();
+
+            // TEMPORARY DIAGNOSTIC START
+            RunDiagnosticLogging();
+            // TEMPORARY DIAGNOSTIC END
         }
 
 
@@ -676,6 +684,97 @@ namespace FPC_CPP.Runtime
         {
             UpdateHeldObjectPosition();
         }
+
+        // ===========================================================================================
+        // TEMPORARY DIAGNOSTIC START
+        // ===========================================================================================
+        private float _diagnosticLogTimer = 0f;
+
+        private void OnEnable()
+        {
+            Debug.Log($"[DIAGNOSTIC] PlayerController ON_ENABLE called at Time={Time.time:F2}s | Component Enabled: {enabled}");
+        }
+
+        private void OnDisable()
+        {
+            Debug.LogWarning($"[DIAGNOSTIC] PlayerController ON_DISABLE called at Time={Time.time:F2}s | Component Enabled: {enabled}");
+        }
+
+        private void RunDiagnosticLogging()
+        {
+            _diagnosticLogTimer += Time.deltaTime;
+            if (_diagnosticLogTimer < 1f) return;
+            _diagnosticLogTimer = 0f;
+
+            Vector3 sphereCenter = transform.position + Vector3.down * (Configuration_Configuracion != null ? Configuration_Configuracion.DownwardOffsetOfTheGroundDetectionOverlapSphere : 0.05f);
+            float sphereRadius = Configuration_Configuracion != null ? Configuration_Configuracion.RadiusOfTheGroundDetectionOverlapSphere : 0.25f;
+            bool checkSphereResult = Physics.CheckSphere(sphereCenter, sphereRadius, _effectiveGroundMask, QueryTriggerInteraction.Ignore);
+
+            bool rawWasdPressed = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D);
+            bool configMovementPressed = false;
+            if (Configuration_Configuracion != null)
+            {
+                configMovementPressed = Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveForward)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveBackward)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveLeft)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveRight);
+            }
+            bool wasdDetected = rawWasdPressed || configMovementPressed;
+
+            Vector3 rbVelocity = _playerRigidbody != null ? _playerRigidbody.linearVelocity : Vector3.zero;
+
+            Debug.Log($"[DIAGNOSTIC] Pos: {transform.position:F4} | " +
+                      $"Grounded: {_playerIsOnGround} | " +
+                      $"CachedMoveDir: {_cachedMovementDirection:F3} | " +
+                      $"TakeoffMoveDir: {_movementDirectionAtTakeoff:F3} | " +
+                      $"RbVelocity: {rbVelocity:F3} | " +
+                      $"SphereCenter: {sphereCenter:F4}, Radius: {sphereRadius:F2} | " +
+                      $"CheckSphere: {checkSphereResult} (mask={_effectiveGroundMask}) | " +
+                      $"WASD_Detected: {wasdDetected} (raw={rawWasdPressed}, config={configMovementPressed}) | " +
+                      $"ComponentEnabled: {enabled}");
+        }
+        // ===========================================================================================
+        // TEMPORARY DIAGNOSTIC END
+        // ===========================================================================================
+
+        // ===========================================================================================
+        // TEMPORARY DIAGNOSTIC FIXEDUPDATE START
+        // ===========================================================================================
+        private float _fixedDiagLogTimer = 0f;
+
+        private void RunFixedUpdateDiagnosticLogging()
+        {
+            _fixedDiagLogTimer += Time.fixedDeltaTime;
+            if (_fixedDiagLogTimer < 0.25f) return;
+            _fixedDiagLogTimer = 0f;
+
+            float calculatedSpeed = CalculateMovementSpeed(_cachedMovementDirection);
+            Vector3 rbVel = _playerRigidbody != null ? _playerRigidbody.linearVelocity : Vector3.zero;
+            Vector3 rbPos = _playerRigidbody != null ? _playerRigidbody.position : Vector3.zero;
+
+            bool rawWasdPressed = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D);
+            bool configMovementPressed = false;
+            if (Configuration_Configuracion != null)
+            {
+                configMovementPressed = Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveForward)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveBackward)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveLeft)
+                    || Input.GetKey(Configuration_Configuracion.KeyboardKeyToMoveRight);
+            }
+            bool wasdHeldInFixed = rawWasdPressed || configMovementPressed;
+
+            Debug.Log($"[DIAGNOSTIC-FIXED] Time: {Time.time:F3}s | " +
+                      $"Pos: {transform.position:F4} | " +
+                      $"RbPos: {rbPos:F4} | " +
+                      $"CachedMoveDir: {_cachedMovementDirection:F3} | " +
+                      $"FinalSpeed: {calculatedSpeed:F2} | " +
+                      $"RbVelocity: {rbVel:F3} | " +
+                      $"Grounded: {_playerIsOnGround} | " +
+                      $"WASD_HeldInPhysics: {wasdHeldInFixed}");
+        }
+        // ===========================================================================================
+        // TEMPORARY DIAGNOSTIC FIXEDUPDATE END
+        // ===========================================================================================
 
 
         #endregion
@@ -693,6 +792,11 @@ namespace FPC_CPP.Runtime
             GroundDetection();
             ApplyGravity();
             ApplyMovement();
+
+            // TEMPORARY DIAGNOSTIC FIXEDUPDATE START
+            RunFixedUpdateDiagnosticLogging();
+            // TEMPORARY DIAGNOSTIC FIXEDUPDATE END
+
             ApplyJump();
             ExecuteSliding();
             UpdateStamina();
