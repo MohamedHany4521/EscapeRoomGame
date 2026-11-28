@@ -26,6 +26,9 @@ public class InventoryUI : MonoBehaviour
         [Tooltip("TextMeshPro component displaying the item display name.")]
         public TextMeshProUGUI nameText;
 
+        [Tooltip("Optional legacy UI Text component displaying the item display name.")]
+        public Text legacyNameText;
+
         [Tooltip("Optional TextMeshPro component displaying the item tag/category.")]
         public TextMeshProUGUI tagText;
 
@@ -244,6 +247,15 @@ public class InventoryUI : MonoBehaviour
         {
             if (slot.root != null)
             {
+                if (slot.nameText == null && slot.legacyNameText == null)
+                {
+                    slot.nameText = slot.root.GetComponentInChildren<TextMeshProUGUI>(true);
+                    if (slot.nameText == null)
+                    {
+                        slot.legacyNameText = slot.root.GetComponentInChildren<Text>(true);
+                    }
+                }
+
                 LayoutElement le = slot.root.GetComponent<LayoutElement>();
                 if (le == null)
                 {
@@ -342,11 +354,8 @@ public class InventoryUI : MonoBehaviour
                 InventoryItem item = items[i];
                 slot.root.SetActive(true);
 
-                // Set Name
-                if (slot.nameText != null)
-                {
-                    slot.nameText.text = !string.IsNullOrWhiteSpace(item.DisplayName) ? item.DisplayName : item.ItemID;
-                }
+                // Display the item's existing DisplayName as text inside or directly below its occupied inventory slot
+                UpdateSlotDisplayName(slot, item);
 
                 // Set Tag / Category
                 if (slot.tagText != null)
@@ -378,6 +387,51 @@ public class InventoryUI : MonoBehaviour
         }
 
         previousItemCount = count;
+    }
+
+    /// <summary>
+    /// Displays the item's existing DisplayName as text inside or directly below its occupied inventory slot.
+    /// Empty slots remain unchanged.
+    /// </summary>
+    private void UpdateSlotDisplayName(SlotUI slot, InventoryItem item)
+    {
+        if (slot == null || slot.root == null || item == null) return;
+
+        // Auto-resolve TextMeshPro or legacy Text if not assigned in Inspector
+        if (slot.nameText == null && slot.legacyNameText == null)
+        {
+            slot.nameText = slot.root.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (slot.nameText == null)
+            {
+                slot.legacyNameText = slot.root.GetComponentInChildren<Text>(true);
+            }
+        }
+
+        // If no text component exists inside or directly below the slot, dynamically attach one
+        if (slot.nameText == null && slot.legacyNameText == null)
+        {
+            GameObject textObj = new GameObject("DisplayName", typeof(RectTransform));
+            textObj.transform.SetParent(slot.root.transform, false);
+            slot.nameText = textObj.AddComponent<TextMeshProUGUI>();
+            slot.nameText.fontSize = 14;
+            slot.nameText.alignment = TextAlignmentOptions.Center;
+            slot.nameText.color = Color.white;
+            slot.nameText.raycastTarget = false;
+        }
+
+        string textToDisplay = !string.IsNullOrWhiteSpace(item.DisplayName) ? item.DisplayName : item.ItemID;
+
+        if (slot.nameText != null)
+        {
+            slot.nameText.text = textToDisplay;
+            slot.nameText.gameObject.SetActive(true);
+        }
+
+        if (slot.legacyNameText != null)
+        {
+            slot.legacyNameText.text = textToDisplay;
+            slot.legacyNameText.gameObject.SetActive(true);
+        }
     }
 
     /// <summary>

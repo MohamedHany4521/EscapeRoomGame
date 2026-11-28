@@ -120,26 +120,21 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
             if (doorPanelCollider == null)
             {
                 doorPanelCollider = doorPanel.gameObject.AddComponent<BoxCollider>();
-
-                // Account for potential 100x model import scale without breaking bounds
-                float scaleX = Mathf.Abs(doorPanel.lossyScale.x);
-                if (scaleX > 10f)
-                {
-                    doorPanelCollider.center = new Vector3(-0.00324f, 0f, 0.00003f);
-                    doorPanelCollider.size = new Vector3(0.0066f, 0.002f, 0.0147f);
-                }
-                else
-                {
-                    doorPanelCollider.center = new Vector3(-0.324f, 0f, 0.003f);
-                    doorPanelCollider.size = new Vector3(0.66f, 0.20f, 1.47f);
-                }
+                doorPanelCollider.center = new Vector3(-0.325f, 0f, 0.003f);
+                doorPanelCollider.size = new Vector3(0.65f, 0.05f, 1.47f);
             }
         }
 
         if (doorPanelCollider != null)
         {
+            if (doorPanelCollider.size.x < 0.1f)
+            {
+                doorPanelCollider.center = new Vector3(-0.325f, 0f, 0.003f);
+                doorPanelCollider.size = new Vector3(0.65f, 0.05f, 1.47f);
+            }
+
             doorPanelCollider.isTrigger = false;
-            doorPanelCollider.enabled = !isOpen;
+            doorPanelCollider.enabled = true;
         }
 
         // 4. Configure/ensure frame MeshCollider (do not automatically add one)
@@ -279,12 +274,6 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
             ? closedLocalRotation * Quaternion.AngleAxis(openAngle, rotationAxis)
             : closedLocalRotation;
 
-        // If closing, ensure collider stays disabled during transit so it does not snag or push player
-        if (!opening && doorPanelCollider != null)
-        {
-            doorPanelCollider.enabled = false;
-        }
-
         float elapsed = 0f;
         while (elapsed < openDuration)
         {
@@ -299,9 +288,7 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
         isAnimating = false;
         isOpen = opening;
 
-        // Collider handling after animation:
-        // When open -> disable panel collider so the player can pass freely
-        // When closed -> enable solid BoxCollider to block passage
+        // Keep collider enabled and solid so door remains interactable via raycast and blocks physically
         if (doorPanelCollider == null && doorPanel != null)
         {
             doorPanelCollider = doorPanel.GetComponent<BoxCollider>();
@@ -309,7 +296,7 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
 
         if (doorPanelCollider != null)
         {
-            doorPanelCollider.enabled = !isOpen;
+            doorPanelCollider.enabled = true;
             doorPanelCollider.isTrigger = false;
         }
 
