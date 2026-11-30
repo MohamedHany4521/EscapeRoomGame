@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c54af70c39142164cb3d4efea97f6879
+guid: 0ab0dc2c1f5067b419079718bbc8578b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Cellings
-    second: {fileID: 2100000, guid: acc10e2fd328eb049b013fb65330e85a, type: 2}
+      name: White_Board
+    second: {fileID: 2100000, guid: e64b90f67f6a4444a9a19842f1e76053, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -40,7 +40,7 @@ ModelImporter:
     lODScreenPercentages: []
     globalScale: 1
     meshCompression: 0
-    addColliders: 1
+    addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     importPhysicalCameras: 1
