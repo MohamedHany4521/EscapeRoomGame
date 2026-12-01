@@ -39,7 +39,7 @@ Material:
     - _ScanlineStrength: 0.16
     - _ScreenAspect: 6
     - _Seed: 0
-    - _Status: 1
+    - _Status: 0
     - _TextScale: 4.2
     - _Vignette: 0.2
     m_Colors:

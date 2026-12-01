@@ -37,13 +37,13 @@ Material:
     - _ScanlineDensity: 125
     - _ScanlineStrength: 1
     - _Seed: 0
-    - _Signal: 0.7
-    - _Stability: 0.69
+    - _Signal: 0
+    - _Stability: 0.197
     - _StableThreshold: 0.95
-    - _Sync: 0.51
-    - _SystemPower: 0.51
+    - _Sync: 0
+    - _SystemPower: 0
     - _Vignette: 0.441
-    - _WaveSpeed: 0.7
+    - _WaveSpeed: 0.36
     m_Colors:
     - _BackgroundColor: {r: 0.002, g: 0.012, b: 0.019, a: 1}
     - _MainColor: {r: 0.028, g: 0.56, b: 0.66, a: 1}

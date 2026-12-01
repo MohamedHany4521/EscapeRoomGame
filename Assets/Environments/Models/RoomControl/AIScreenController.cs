@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace FalseExit.Screens
@@ -42,10 +43,14 @@ namespace FalseExit.Screens
             }
         }
 
-        [Header("Assign the three display surfaces")]
+        [Header("Display surfaces (auto-detected when empty)")]
+        public ScreenTarget statusScreen = new ScreenTarget();
         public ScreenTarget fuseScreen = new ScreenTarget();
         public ScreenTarget linkScreen = new ScreenTarget();
         public ScreenTarget stabilityScreen = new ScreenTarget();
+
+        [Header("RoomControl fixture material when cable is connected")]
+        [SerializeField] private Material connectedFixtureMaterial;
 
         [Header("Display power")]
         [Range(0f, 1f)] public float screenPower = 1f;
@@ -65,6 +70,11 @@ namespace FalseExit.Screens
         public bool cpuConnected = true;
         public bool coreConnected;
 
+        [Header("Data disks")]
+        public bool disk1Present;
+        public bool disk2Present;
+        public bool disk3Present;
+
         [Header("Calibration and stability")]
         [Range(0f, 1f)] public float stability = 0.42f;
         [Range(0f, 1f)] public float signal = 0.42f;
@@ -72,8 +82,19 @@ namespace FalseExit.Screens
         [Range(0f, 1f)] public float sync = 0.17f;
         [Range(0.01f, 1f)] public float stableThreshold = 0.95f;
 
+        private struct FixtureMaterialTarget
+        {
+            public Renderer Renderer;
+            public int MaterialIndex;
+            public Material OriginalMaterial;
+        }
+
         private bool dirty = true;
+        private bool screenTargetsResolved;
+        private readonly List<FixtureMaterialTarget> fixtureMaterialTargets = new List<FixtureMaterialTarget>();
         private static readonly int PowerId = Shader.PropertyToID("_Power");
+        private static readonly int StatusId = Shader.PropertyToID("_Status");
+        private static readonly int BootProgressId = Shader.PropertyToID("_BootProgress");
         private static readonly int F1Id = Shader.PropertyToID("_Fuse1Present");
         private static readonly int F2Id = Shader.PropertyToID("_Fuse2Present");
         private static readonly int F3Id = Shader.PropertyToID("_Fuse3Present");
@@ -90,6 +111,13 @@ namespace FalseExit.Screens
         private static readonly int SystemPowerId = Shader.PropertyToID("_SystemPower");
         private static readonly int SyncId = Shader.PropertyToID("_Sync");
         private static readonly int StableId = Shader.PropertyToID("_StableThreshold");
+
+        private void Awake()
+        {
+            ResolveScreenTargets();
+            RecalculateRepairState();
+            dirty = true;
+        }
 
         public int OnlineFuseCount
         {
@@ -111,7 +139,101 @@ namespace FalseExit.Screens
             }
         }
 
+        private int InstalledDiskCount => (disk1Present ? 1 : 0) + (disk2Present ? 1 : 0) + (disk3Present ? 1 : 0);
+
         private void OnEnable() { dirty = true; }
+
+        private void ResolveScreenTargets()
+        {
+            if (screenTargetsResolved)
+                return;
+
+            Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer candidate in renderers)
+            {
+                Material[] materials = candidate.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    Material material = materials[i];
+                    if (material == null)
+                        continue;
+
+                    AssignTargetIfMissing(statusScreen, candidate, i, material, StatusId);
+                    AssignTargetIfMissing(fuseScreen, candidate, i, material, F1Id);
+                    AssignTargetIfMissing(linkScreen, candidate, i, material, PwrId);
+                    AssignTargetIfMissing(stabilityScreen, candidate, i, material, StabilityId);
+
+                    if (string.Equals(material.name, "RoomControlFixtures", StringComparison.OrdinalIgnoreCase))
+                    {
+                        fixtureMaterialTargets.Add(new FixtureMaterialTarget
+                        {
+                            Renderer = candidate,
+                            MaterialIndex = i,
+                            OriginalMaterial = material
+                        });
+                    }
+                }
+            }
+
+            WarnIfTargetMissing(statusScreen, "AI status");
+            WarnIfTargetMissing(fuseScreen, "fuse");
+            WarnIfTargetMissing(linkScreen, "system link");
+            WarnIfTargetMissing(stabilityScreen, "stability");
+            if (fixtureMaterialTargets.Count == 0)
+                Debug.LogWarning("AIScreenController: No RoomControlFixtures material slots found under this object; cable connection cannot change the fixture material.", this);
+            else if (connectedFixtureMaterial == null)
+                Debug.LogWarning("AIScreenController: Assign RoomControlFixtures_emission to change the RoomControl fixtures when the cable connects.", this);
+
+            screenTargetsResolved = true;
+        }
+
+        private static void AssignTargetIfMissing(ScreenTarget target, Renderer candidate, int index, Material material, int propertyId)
+        {
+            if (target != null && target.renderer == null && material.HasProperty(propertyId))
+            {
+                target.renderer = candidate;
+                target.materialIndex = index;
+            }
+        }
+
+        private void WarnIfTargetMissing(ScreenTarget target, string screenName)
+        {
+            if (target == null || target.renderer == null)
+                Debug.LogWarning($"AIScreenController: Could not find the {screenName} screen material. Check the RoomControl child renderers and materials.", this);
+        }
+
+        private void RecalculateRepairState()
+        {
+            int installedParts = OnlineFuseCount + (coreConnected ? 1 : 0) + InstalledDiskCount;
+            float progress = installedParts / 7f;
+            stability = progress;
+            signal = InstalledDiskCount / 3f;
+            systemPower = (OnlineFuseCount + (coreConnected ? 1 : 0)) / 4f;
+            sync = progress;
+        }
+
+        private void ApplyFixtureMaterialState()
+        {
+            if (connectedFixtureMaterial == null)
+                return;
+
+            foreach (FixtureMaterialTarget target in fixtureMaterialTargets)
+            {
+                if (target.Renderer == null)
+                    continue;
+
+                Material[] materials = target.Renderer.sharedMaterials;
+                if (target.MaterialIndex >= materials.Length)
+                    continue;
+
+                Material desiredMaterial = coreConnected ? connectedFixtureMaterial : target.OriginalMaterial;
+                if (materials[target.MaterialIndex] == desiredMaterial)
+                    continue;
+
+                materials[target.MaterialIndex] = desiredMaterial;
+                target.Renderer.sharedMaterials = materials;
+            }
+        }
 
         private void OnValidate()
         {
@@ -144,7 +266,17 @@ namespace FalseExit.Screens
         public void ApplyState()
         {
             ClampState();
+            ResolveScreenTargets();
             MaterialPropertyBlock block;
+            if (statusScreen != null && statusScreen.Read(StatusId, out block))
+            {
+                int installedParts = OnlineFuseCount + (coreConnected ? 1 : 0) + InstalledDiskCount;
+                float status = installedParts == 0 ? 0f : installedParts == 7 ? 2f : 1f;
+                block.SetFloat(StatusId, status);
+                block.SetFloat(BootProgressId, installedParts / 7f);
+                block.SetFloat(PowerId, screenPower);
+                statusScreen.Write(block);
+            }
             if (fuseScreen != null && fuseScreen.Read(F1Id, out block))
             {
                 block.SetFloat(PowerId, screenPower);
@@ -176,6 +308,7 @@ namespace FalseExit.Screens
                 block.SetFloat(StableId, stableThreshold);
                 stabilityScreen.Write(block);
             }
+            ApplyFixtureMaterialState();
             dirty = false;
         }
 
@@ -189,6 +322,7 @@ namespace FalseExit.Screens
                 case 3: fuse3Present = installed; fuse3Charge = charge; break;
                 default: throw new ArgumentOutOfRangeException(nameof(slot), "Fuse slot must be 1, 2 or 3.");
             }
+            RecalculateRepairState();
             ApplyState();
         }
 
@@ -202,6 +336,21 @@ namespace FalseExit.Screens
                 case LinkNode.CORE: coreConnected = connected; break;
                 default: throw new ArgumentOutOfRangeException(nameof(node));
             }
+            RecalculateRepairState();
+            ApplyState();
+        }
+
+        /// <summary>Update one of the three data disk indicators.</summary>
+        public void SetDisk(int slot, bool installed)
+        {
+            switch (slot)
+            {
+                case 1: disk1Present = installed; break;
+                case 2: disk2Present = installed; break;
+                case 3: disk3Present = installed; break;
+                default: throw new ArgumentOutOfRangeException(nameof(slot), "Disk slot must be 1, 2 or 3.");
+            }
+            RecalculateRepairState();
             ApplyState();
         }
 

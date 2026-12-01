@@ -13,7 +13,6 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
-  - _LINKCORE_ON
   - _LINKCPU_ON
   - _LINKNET_ON
   - _LINKPWR_ON
@@ -36,7 +35,7 @@ Material:
     - _FlipY: 0
     - _FlowSpeed: 1.32
     - _GlitchStrength: 0.135
-    - _LinkCORE: 1
+    - _LinkCORE: 0
     - _LinkCPU: 1
     - _LinkNET: 1
     - _LinkPWR: 1

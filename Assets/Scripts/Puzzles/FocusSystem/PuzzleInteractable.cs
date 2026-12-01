@@ -22,7 +22,8 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
     [Header("Events")]
     [SerializeField] private UnityEvent onFocusEnter;
     [SerializeField] private UnityEvent onFocusExit;
-
+    [SerializeField] private InteractableType interactionType;
+    public InteractableType InteractionType => interactionType;
     public Transform FocusPoint
     {
         get
