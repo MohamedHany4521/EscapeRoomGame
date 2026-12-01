@@ -899,7 +899,7 @@ MonoBehaviour:
   logError: 0
   sfx: {fileID: 2134463809}
   hum: {fileID: 1849526892}
-  tickClip: {fileID: 8300000, guid: 809380be641ea3949a4a6ec474441fbb, type: 3}
+  tickClip: {fileID: 0}
   solvedClip: {fileID: 8300000, guid: f8a15b24d76567243a39481668ac2eb7, type: 3}
   tickEveryDegrees: 35
   humVolume: 0.25
