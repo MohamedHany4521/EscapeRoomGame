@@ -5,6 +5,13 @@ TagManager:
   serializedVersion: 3
   tags:
   - Pickable
+  - fuse1
+  - fuse2
+  - fuse3
+  - disk1
+  - disk2
+  - disk3
+  - cable
   layers:
   - Default
   - TransparentFX

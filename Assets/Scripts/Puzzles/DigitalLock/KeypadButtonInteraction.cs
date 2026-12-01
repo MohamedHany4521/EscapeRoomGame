@@ -22,6 +22,8 @@ public class KeypadButtonInteraction : MonoBehaviour, IInteractable, IPuzzleClic
     [SerializeField] private Color outlineColor = Color.white;
     [SerializeField] private float outlineWidth = 2f;
 
+    [SerializeField] private InteractableType interactionType;
+    public InteractableType InteractionType => interactionType;
     private void Awake()
     {
         if (outline == null)

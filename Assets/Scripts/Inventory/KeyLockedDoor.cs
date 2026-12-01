@@ -39,6 +39,9 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [Header("State")]
     [SerializeField] private bool isLocked = true;
     [SerializeField] private bool isOpen = false;
+    [SerializeField] private InteractableType interactionType;
+    public InteractableType InteractionType => interactionType;
+
 
     private bool isOpening = false;
     private Quaternion closedLocalRotation;

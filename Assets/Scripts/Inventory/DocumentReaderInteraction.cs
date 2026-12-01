@@ -18,10 +18,11 @@ public class DocumentReaderInteraction : MonoBehaviour, IInteractable
     [Header("Visual Feedback")]
     [Tooltip("Outline component used for highlighting when looked at.")]
     [SerializeField] private Outline outline;
+    [SerializeField] private InteractableType interactionType;
 
     public string RequiredDocumentID => requiredDocumentID;
     public DocumentInspectionUI InspectionUI => inspectionUI;
-
+    public InteractableType InteractionType => interactionType;
     public bool IsInteractable => enabled && gameObject.activeInHierarchy && (inspectionUI == null || !inspectionUI.IsOpen);
 
     private void Awake()

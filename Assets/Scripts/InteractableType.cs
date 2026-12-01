@@ -3,5 +3,13 @@ public enum InteractableType
     Generic,
     Adjust,
     Hold,
-    Examine
+    Examine,
+
+    Cable,
+
+    Interact,
+
+    Restart
+
+
 }

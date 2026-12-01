@@ -1,0 +1,222 @@
+[
+  {
+    "file": "Buttons/button_normal.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      17,
+      401,
+      1007,
+      623
+    ]
+  },
+  {
+    "file": "Buttons/button_hover.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      17,
+      401,
+      1007,
+      623
+    ]
+  },
+  {
+    "file": "Buttons/button_pressed.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      17,
+      401,
+      1007,
+      623
+    ]
+  },
+  {
+    "file": "Buttons/button_disabled.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      17,
+      401,
+      1007,
+      623
+    ]
+  },
+  {
+    "file": "Panels/dialogue_panel.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      269,
+      995,
+      755
+    ]
+  },
+  {
+    "file": "Panels/objective_panel.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      169,
+      995,
+      847
+    ]
+  },
+  {
+    "file": "Panels/interaction_prompt.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      429,
+      995,
+      595
+    ]
+  },
+  {
+    "file": "Panels/timer_panel.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      317,
+      995,
+      707
+    ]
+  },
+  {
+    "file": "Inventory/slot_normal.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      61,
+      61,
+      963,
+      963
+    ]
+  },
+  {
+    "file": "Inventory/slot_selected.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      61,
+      61,
+      963,
+      963
+    ]
+  },
+  {
+    "file": "Keycaps/keycap_square.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      125,
+      125,
+      899,
+      899
+    ]
+  },
+  {
+    "file": "Keycaps/keycap_wide.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      165,
+      995,
+      859
+    ]
+  },
+  {
+    "file": "Panels/confirmation_panel.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      221,
+      995,
+      803
+    ]
+  },
+  {
+    "file": "Panels/section_header.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      29,
+      399,
+      995,
+      625
+    ]
+  },
+  {
+    "file": "Panels/container_border.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      101,
+      45,
+      923,
+      979
+    ]
+  },
+  {
+    "file": "Panels/divider.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      32,
+      508,
+      992,
+      516
+    ]
+  },
+  {
+    "file": "Icons/cursor_idle.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      232,
+      232,
+      792,
+      792
+    ]
+  },
+  {
+    "file": "Icons/cursor_interact.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      154,
+      154,
+      870,
+      870
+    ]
+  },
+  {
+    "file": "Icons/lock.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      224,
+      126,
+      800,
+      896
+    ]
+  },
+  {
+    "file": "Icons/stopwatch.png",
+    "width": 1024,
+    "height": 1024,
+    "content_bounds_top_left_xyxy": [
+      168,
+      96,
+      856,
+      912
+    ]
+  }
+]
