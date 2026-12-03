@@ -3,7 +3,27 @@ guid: 12cbd0a038f9dfc4d9abe0a780b8970b
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lamp
+    second: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LightPuzzleBody
+    second: {fileID: 2100000, guid: 78f1e9506c7ca714e9448a72be246958, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LightPuzzleFixtures
+    second: {fileID: 2100000, guid: 07fe1a68c60915f4aa3da3479a4c1e63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LightPuzzleFixtures.001
+    second: {fileID: 2100000, guid: 07fe1a68c60915f4aa3da3479a4c1e63, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
