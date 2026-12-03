@@ -3107,17 +3107,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480979432}
   m_CullTransparentMesh: 1
---- !u!114 &491933675 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4334270741464008606, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
 --- !u!1001 &502320507
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4190,38 +4179,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ae53a6c1a7eaa6b44a483f6922f34b37, type: 3}
   m_PrefabInstance: {fileID: 637287924}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &640036714 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1420297942186893781, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
---- !u!4 &640036715 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1059477031263068678, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &640036717 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9108157289658533237, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
---- !u!4 &640036721 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7189665147315527497, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &661837879
 GameObject:
@@ -6082,17 +6039,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.0000005, z: 1.0000005}
   m_Center: {x: 0, y: 0.0000009536743, z: 0}
---- !u!114 &965846224 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3163929270952704884, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
 --- !u!1 &984900535
 GameObject:
   m_ObjectHideFlags: 0
@@ -7832,11 +7778,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
   m_PrefabInstance: {fileID: 1153244227}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1180515570 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8474229043575396295, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1208237064
 GameObject:
@@ -9590,10 +9531,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LEDSeq
   ledButtons:
-  - {fileID: 640036717}
-  - {fileID: 491933675}
-  - {fileID: 640036714}
-  - {fileID: 965846224}
+  - {fileID: 2265320451039602017}
+  - {fileID: 6715087464069539722}
+  - {fileID: 8260531126005350849}
+  - {fileID: 5403805901922982752}
   sequenceDelay: 0.6
   ledOnDuration: 0.4
   nextRoundDelay: 1
@@ -10306,11 +10247,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!4 &1710679407 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4151434589837793990, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-  m_PrefabInstance: {fileID: 6995959661436330004}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1729340588 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8234273310098709997, guid: 9f779e678aef2524c85e4a4421cd9ff7, type: 3}
@@ -11827,6 +11763,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Outline
+--- !u!114 &2265320451039602017 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4903023641837090362, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 8537396162423031541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
 --- !u!1001 &4653417498615718268
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12018,7 +11965,40 @@ MonoBehaviour:
   systemPower: 0.8
   sync: 0.17
   stableThreshold: 0.95
---- !u!1001 &6995959661436330004
+--- !u!114 &5403805901922982752 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4469163002388198290, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 8537396162423031541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+--- !u!114 &6715087464069539722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3104075161191204484, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 8537396162423031541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+--- !u!114 &8260531126005350849 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6768949287550066655, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 8537396162423031541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+--- !u!1001 &8537396162423031541
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -12026,135 +12006,71 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1420297942186893781, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: buttonTop
-      value: 
-      objectReference: {fileID: 640036715}
-    - target: {fileID: 2912163830384703456, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: ui_text
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 2912163830384703456, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: promptUi
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 2912163830384703456, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionType
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2912163830384703456, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionPrompt
-      value: Press E to Play
-      objectReference: {fileID: 0}
-    - target: {fileID: 3088018487396178751, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: ui_text
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 3088018487396178751, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: promptUi
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 3088018487396178751, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionType
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3088018487396178751, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionPrompt
-      value: Press E to Play
-      objectReference: {fileID: 0}
-    - target: {fileID: 3163929270952704884, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: buttonTop
-      value: 
-      objectReference: {fileID: 1710679407}
-    - target: {fileID: 4175178914221503677, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: ui_text
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 4175178914221503677, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: promptUi
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 4175178914221503677, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionType
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4175178914221503677, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionPrompt
-      value: Press E to Play
-      objectReference: {fileID: 0}
-    - target: {fileID: 4334270741464008606, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: buttonTop
-      value: 
-      objectReference: {fileID: 1180515570}
-    - target: {fileID: 5722789029771888048, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: ui_text
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 5722789029771888048, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: promptUi
-      value: 
-      objectReference: {fileID: 1437441083}
-    - target: {fileID: 5722789029771888048, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionType
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5722789029771888048, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: interactionPrompt
-      value: Press E to Play
-      objectReference: {fileID: 0}
-    - target: {fileID: 8163760966843985240, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 716607577781724354, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_Name
       value: LightSeqPuzzle
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3481014142744237771, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1437441083}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.521
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8679
+      value: 1.068
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.9683
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.500223
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0.5002226
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0.4997774
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0.4997769
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8791116581332531170, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+    - target: {fileID: 3798536166189465929, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.949
       objectReference: {fileID: 0}
-    - target: {fileID: 9108157289658533237, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
-      propertyPath: buttonTop
+    - target: {fileID: 6444245430014963888, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
       value: 
-      objectReference: {fileID: 640036721}
+      objectReference: {fileID: 1437441083}
+    - target: {fileID: 8810244514855965949, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1437441083}
+    - target: {fileID: 9002938380260917559, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1437441083}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8b964162398aac64db46ec4ab7742b9a, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 23573387803e09941998e920e1e8ab34, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -12177,7 +12093,7 @@ SceneRoots:
   - {fileID: 251638670}
   - {fileID: 2119015350}
   - {fileID: 132048753}
-  - {fileID: 6995959661436330004}
+  - {fileID: 8537396162423031541}
   - {fileID: 1153244227}
   - {fileID: 629750080}
   - {fileID: 36366383}
