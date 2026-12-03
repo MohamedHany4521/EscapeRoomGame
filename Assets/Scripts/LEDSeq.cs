@@ -16,6 +16,35 @@ public class LEDSeq : MonoBehaviour
     [SerializeField] private int maxRandomCode = 9;
     [SerializeField] private TextMeshProUGUI[] randomCodeDigits = new TextMeshProUGUI[4];
 
+    [Header("Shader Code Screen")]
+    [Tooltip("Renderer of the screen, using False Exit/Screens/LED Code Reveal.")]
+    [SerializeField] private Renderer codeScreenRenderer;
+    [Min(0)]
+    [Tooltip("Screen material slot on the Renderer. Usually 0 for a separate screen mesh.")]
+    [SerializeField] private int codeScreenMaterialIndex;
+
+    private const int CodeDigitCount = 4;
+    private static readonly int ScreenStateID = Shader.PropertyToID("_State");
+    private static readonly int ScreenDigitsID = Shader.PropertyToID("_CodeDigits");
+    private static readonly int ScreenProgressID = Shader.PropertyToID("_Progress");
+    private MaterialPropertyBlock screenProperties;
+    private bool screenWarningShown;
+    private int screenState;
+    private float screenProgress;
+    private bool isSolved;
+
+    public bool IsSolved => isSolved;
+
+    // The same digits sent to the screen and optional TMP labels; preserves leading zeros.
+    public string GeneratedCode
+    {
+        get
+        {
+            if (randomCode.Length != CodeDigitCount) return string.Empty;
+            return string.Concat(randomCode[0], randomCode[1], randomCode[2], randomCode[3]);
+        }
+    }
+
     private readonly List<int> sequence = new List<int>();
     private readonly List<int> playerSequence = new List<int>();
 
@@ -27,12 +56,19 @@ public class LEDSeq : MonoBehaviour
 
     private void Awake()
     {
+        HideCodeText();
         isConfigured = ledButtons != null && ledButtons.Length > 0;
 
         if (!isConfigured)
         {
             Debug.LogError("LEDSeq: Assign at least one LED button.", this);
             return;
+        }
+
+        if (maxSequenceLength < 1 || minRandomCode < 0 || maxRandomCode > 9 || maxRandomCode < minRandomCode)
+        {
+            Debug.LogError("LEDSeq: Use at least one round and a digit range within 0 through 9.", this);
+            isConfigured = false;
         }
 
         for (int i = 0; i < ledButtons.Length; i++)
@@ -61,11 +97,23 @@ public class LEDSeq : MonoBehaviour
     private void OnEnable()
     {
         LEDButton.OnLEDButtonPressed += OnButtonPressed;
+        SetScreen(isSolved ? 4 : 0, isSolved ? 1f : 0f);
     }
 
     private void OnDisable()
     {
         LEDButton.OnLEDButtonPressed -= OnButtonPressed;
+        StopAllCoroutines();
+        isPlayingSequence = false;
+        isPlayerTurn = false;
+        TurnOffAllLEDs();
+        if (!isSolved)
+        {
+            sequence.Clear();
+            playerSequence.Clear();
+            currentRound = 0;
+            SetScreen(0);
+        }
     }
 
     private void Start()
@@ -79,6 +127,9 @@ public class LEDSeq : MonoBehaviour
         sequence.Clear();
         playerSequence.Clear();
         currentRound = 0;
+        randomCode = new int[0];
+        HideCodeText();
+        SetScreen(0);
 
         Debug.Log("Simon Says game started!");
         StartCoroutine(NextRound());
@@ -111,6 +162,7 @@ public class LEDSeq : MonoBehaviour
 
             playerSequence.Clear();
             isPlayerTurn = true;
+            SetScreen(2);
 
             Debug.Log($"Your turn! Repeat {sequence.Count} LED(s).");
 
@@ -126,6 +178,7 @@ public class LEDSeq : MonoBehaviour
                 yield break;
             }
 
+            SetScreen(3);
             yield return new WaitForSeconds(nextRoundDelay);
         }
     }
@@ -148,12 +201,14 @@ public class LEDSeq : MonoBehaviour
     {
         isPlayingSequence = true;
         isPlayerTurn = false;
+        SetScreen(1);
 
         yield return new WaitForSeconds(sequenceDelay);
 
-        foreach (int ledIndex in sequence)
+        for (int i = 0; i < sequence.Count; i++)
         {
-            yield return PlayLED(ledIndex);
+            yield return PlayLED(sequence[i]);
+            SetScreen(1, (i + 1f) / sequence.Count);
             yield return new WaitForSeconds(sequenceDelay);
         }
 
@@ -172,7 +227,7 @@ public class LEDSeq : MonoBehaviour
 
     private void OnButtonPressed(int buttonIndex)
     {
-        if (!isConfigured)
+        if (!isConfigured || isSolved)
             return;
 
         int ledArrayIndex = FindLEDArrayIndex(buttonIndex);
@@ -198,6 +253,7 @@ public class LEDSeq : MonoBehaviour
         }
 
         playerSequence.Add(ledArrayIndex);
+        SetScreen(2, playerSequence.Count / (float)sequence.Count);
     }
 
     private int FindLEDArrayIndex(int buttonIndex)
@@ -213,34 +269,96 @@ public class LEDSeq : MonoBehaviour
 
     private void ShowRandomCode()
     {
-        if (randomCodeDigits == null || randomCodeDigits.Length == 0)
+        if (minRandomCode < 0 || maxRandomCode > 9 || maxRandomCode < minRandomCode)
         {
-            Debug.LogError("LEDSeq: Assign the random-code text fields.", this);
+            Debug.LogError("LEDSeq: Code digits must be between 0 and 9, with maximum >= minimum.", this);
             return;
         }
 
-        if (maxRandomCode < minRandomCode)
-        {
-            Debug.LogError("LEDSeq: Maximum random-code digit must be at least the minimum.", this);
-            return;
-        }
+        randomCode = new int[CodeDigitCount];
 
-        randomCode = new int[randomCodeDigits.Length];
-
-        for (int i = 0; i < randomCodeDigits.Length; i++)
+        for (int i = 0; i < CodeDigitCount; i++)
         {
             randomCode[i] = Random.Range(minRandomCode, maxRandomCode + 1);
-
-            if (randomCodeDigits[i] == null)
+            // Old TMP fields still work, but are no longer required for code generation.
+            if (randomCodeDigits != null && i < randomCodeDigits.Length && randomCodeDigits[i] != null)
             {
-                Debug.LogError($"LEDSeq: Random-code text field {i} is not assigned.", this);
-                continue;
+                randomCodeDigits[i].text = randomCode[i].ToString();
+                randomCodeDigits[i].gameObject.SetActive(true);
             }
-
-            randomCodeDigits[i].text = randomCode[i].ToString();
-            randomCodeDigits[i].gameObject.SetActive(true);
         }
+        isSolved = true;
+        SetScreen(4, 1f);
     }
 
+    // Optional: wire a room-reset button to this method. Waits for the next LED press.
+    [ContextMenu("Reset Puzzle (Play Mode)")]
+    public void ResetPuzzle()
+    {
+        if (!Application.isPlaying) return;
+        StopAllCoroutines();
+        isSolved = false;
+        isPlayingSequence = false;
+        isPlayerTurn = false;
+        currentRound = 0;
+        sequence.Clear();
+        playerSequence.Clear();
+        randomCode = new int[0];
+        TurnOffAllLEDs();
+        HideCodeText();
+        SetScreen(0);
+    }
+
+    private void HideCodeText()
+    {
+        if (randomCodeDigits == null) return;
+        foreach (TextMeshProUGUI text in randomCodeDigits)
+            if (text != null) text.gameObject.SetActive(false);
+    }
+
+    private void TurnOffAllLEDs()
+    {
+        if (ledButtons == null) return;
+        foreach (LEDButton button in ledButtons)
+            if (button != null) button.TurnOff();
+    }
+
+    // States: 0 locked, 1 watch, 2 repeat, 3 wrong, 4 solved.
+    private void SetScreen(int state, float progress = 0f)
+    {
+        screenState = state;
+        screenProgress = Mathf.Clamp01(progress);
+        RefreshCodeScreen();
+    }
+
+    [ContextMenu("Refresh Code Screen")]
+    public void RefreshCodeScreen()
+    {
+        if (!Application.isPlaying || codeScreenRenderer == null) return;
+        Material[] materials = codeScreenRenderer.sharedMaterials;
+        if (codeScreenMaterialIndex < 0 || codeScreenMaterialIndex >= materials.Length ||
+            materials[codeScreenMaterialIndex] == null ||
+            !materials[codeScreenMaterialIndex].HasProperty(ScreenStateID) ||
+            !materials[codeScreenMaterialIndex].HasProperty(ScreenDigitsID) ||
+            !materials[codeScreenMaterialIndex].HasProperty(ScreenProgressID))
+        {
+            if (!screenWarningShown)
+            {
+                Debug.LogError("LEDSeq: Assign the LED Code Reveal material to the chosen screen material slot.", this);
+                screenWarningShown = true;
+            }
+            return;
+        }
+        screenWarningShown = false;
+        if (screenProperties == null) screenProperties = new MaterialPropertyBlock();
+        codeScreenRenderer.GetPropertyBlock(screenProperties, codeScreenMaterialIndex);
+        screenProperties.SetFloat(ScreenStateID, screenState);
+        screenProperties.SetFloat(ScreenProgressID, screenProgress);
+        Vector4 digits = Vector4.zero;
+        if (isSolved && randomCode.Length == CodeDigitCount)
+            digits = new Vector4(randomCode[0], randomCode[1], randomCode[2], randomCode[3]);
+        screenProperties.SetVector(ScreenDigitsID, digits);
+        codeScreenRenderer.SetPropertyBlock(screenProperties, codeScreenMaterialIndex);
+    }
 }
 
