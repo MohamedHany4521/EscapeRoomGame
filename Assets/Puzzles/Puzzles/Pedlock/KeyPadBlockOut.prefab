@@ -631,7 +631,7 @@ PrefabInstance:
       addedObject: {fileID: 3168930086720116985}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8544408633830342902}
+      addedObject: {fileID: 6019771457869256423}
     - targetCorrespondingSourceObject: {fileID: -2826455774292143649, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5490768915303743973}
@@ -961,7 +961,7 @@ MonoBehaviour:
   buttonClickClip: {fileID: 8300000, guid: 89d62380470be9e47ba7cf3f97105142, type: 3}
   accessGrantedClip: {fileID: 8300000, guid: 54ccf978c7886364c980d9f84ff32bd3, type: 3}
   accessDeniedClip: {fileID: 8300000, guid: 6badc82930e38c34891f46e1f01f63d3, type: 3}
-  screenPanelRenderer: {fileID: 0}
+  screenPanelRenderer: {fileID: 3569429888250743167}
   screenNormalColor: {r: 1, g: 0.35, b: 0.05, a: 1}
   screenGrantedColor: {r: 0, g: 1, b: 0, a: 1}
   screenDeniedColor: {r: 1, g: 0, b: 0, a: 1}
@@ -997,8 +997,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   interactionType: 3
---- !u!65 &8544408633830342902
-BoxCollider:
+--- !u!64 &6019771457869256423
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1015,9 +1015,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0019347281, y: 0.0004105104, z: 0.0023195888}
-  m_Center: {x: -0.0000000010152718, y: 0.00052819407, z: 0.000117235504}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7505950864708048347, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
 --- !u!1 &3105973396802643214 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8263508922715361035, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
@@ -1063,6 +1064,11 @@ MonoBehaviour:
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   outlineWidth: 2
   interactionType: 1
+--- !u!23 &3569429888250743167 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}
+  m_PrefabInstance: {fileID: 2758661701300360699}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3867602456507717561 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7789881815884791230, guid: 5ee9d05b013fb7a41bbfe7395ac313b2, type: 3}

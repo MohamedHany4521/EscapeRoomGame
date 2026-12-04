@@ -16,6 +16,9 @@ public class LEDSeq : MonoBehaviour
     [SerializeField] private int maxRandomCode = 9;
     [SerializeField] private TextMeshProUGUI[] randomCodeDigits = new TextMeshProUGUI[4];
 
+    [Tooltip("Keypad that receives the generated code as its password.")]
+    [SerializeField] private DigitalKeypad keypad;
+
     [Header("Shader Code Screen")]
     [Tooltip("Renderer of the screen, using False Exit/Screens/LED Code Reveal.")]
     [SerializeField] private Renderer codeScreenRenderer;
@@ -35,7 +38,7 @@ public class LEDSeq : MonoBehaviour
 
     public bool IsSolved => isSolved;
 
-    // The same digits sent to the screen and optional TMP labels; preserves leading zeros.
+    // The same digits sent to the screen, keypad and optional TMP labels; preserves leading zeros.
     public string GeneratedCode
     {
         get
@@ -92,6 +95,10 @@ public class LEDSeq : MonoBehaviour
                 }
             }
         }
+
+        // Code exists from the start, before the puzzle is solved
+        if (isConfigured)
+            GenerateCode();
     }
 
     private void OnEnable()
@@ -119,7 +126,12 @@ public class LEDSeq : MonoBehaviour
     private void Start()
     {
         if (isConfigured)
+        {
+            if (keypad != null)
+                keypad.SetPassword(GeneratedCode);
+
             Debug.Log("LED sequence game ready. Press E on a button to start.");
+        }
     }
 
     private void StartNewGame()
@@ -127,7 +139,6 @@ public class LEDSeq : MonoBehaviour
         sequence.Clear();
         playerSequence.Clear();
         currentRound = 0;
-        randomCode = new int[0];
         HideCodeText();
         SetScreen(0);
 
@@ -267,19 +278,23 @@ public class LEDSeq : MonoBehaviour
         return -1;
     }
 
-    private void ShowRandomCode()
+    // Generates the code once, up front. Does not reveal it.
+    private void GenerateCode()
     {
-        if (minRandomCode < 0 || maxRandomCode > 9 || maxRandomCode < minRandomCode)
-        {
-            Debug.LogError("LEDSeq: Code digits must be between 0 and 9, with maximum >= minimum.", this);
-            return;
-        }
-
         randomCode = new int[CodeDigitCount];
 
         for (int i = 0; i < CodeDigitCount; i++)
-        {
             randomCode[i] = Random.Range(minRandomCode, maxRandomCode + 1);
+    }
+
+    // Reveals the already-generated code once the puzzle is solved.
+    private void ShowRandomCode()
+    {
+        if (randomCode.Length != CodeDigitCount)
+            return;
+
+        for (int i = 0; i < CodeDigitCount; i++)
+        {
             // Old TMP fields still work, but are no longer required for code generation.
             if (randomCodeDigits != null && i < randomCodeDigits.Length && randomCodeDigits[i] != null)
             {
@@ -287,11 +302,13 @@ public class LEDSeq : MonoBehaviour
                 randomCodeDigits[i].gameObject.SetActive(true);
             }
         }
+
         isSolved = true;
         SetScreen(4, 1f);
     }
 
     // Optional: wire a room-reset button to this method. Waits for the next LED press.
+    // Keeps the same code so the keypad password stays valid.
     [ContextMenu("Reset Puzzle (Play Mode)")]
     public void ResetPuzzle()
     {
@@ -303,7 +320,6 @@ public class LEDSeq : MonoBehaviour
         currentRound = 0;
         sequence.Clear();
         playerSequence.Clear();
-        randomCode = new int[0];
         TurnOffAllLEDs();
         HideCodeText();
         SetScreen(0);
@@ -361,4 +377,3 @@ public class LEDSeq : MonoBehaviour
         codeScreenRenderer.SetPropertyBlock(screenProperties, codeScreenMaterialIndex);
     }
 }
-

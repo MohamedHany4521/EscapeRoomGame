@@ -2,9 +2,9 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Controls a key-locked door in the escape room.
+/// Controls a door in the escape room. Toggles open/closed on interact.
 /// Implements IInteractable for interaction via PlayerInteraction raycast.
-/// Requires Key_Door1 in PlayerInventory to unlock and swing open.
+/// If requiresKey is true, the key must be in PlayerInventory for the first unlock only.
 /// Only animates the movable door panel child (SM_Door_01), keeping the frame stationary.
 /// </summary>
 public class KeyLockedDoor : MonoBehaviour, IInteractable
@@ -12,6 +12,9 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [Header("Key Configuration")]
     [Tooltip("The unique ItemID required in PlayerInventory to unlock this door.")]
     [SerializeField] private string requiredKeyID = "Key_Door1";
+
+    [Tooltip("If false, the door opens without a key.")]
+    [SerializeField] private bool requiresKey = false;
 
     [Header("Door References")]
     [Tooltip("The movable door panel child Transform (SM_Door_01). Frame remains stationary.")]
@@ -33,7 +36,7 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [Tooltip("Angle in degrees to swing the door open.")]
     [SerializeField] private float openAngle = 90f;
 
-    [Tooltip("Duration in seconds for the opening animation.")]
+    [Tooltip("Duration in seconds for the open/close animation.")]
     [SerializeField] private float openDuration = 1.2f;
 
     [Header("State")]
@@ -42,13 +45,12 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [SerializeField] private InteractableType interactionType;
     public InteractableType InteractionType => interactionType;
 
-
     private bool isOpening = false;
     private Quaternion closedLocalRotation;
 
     public bool IsLocked => isLocked;
     public bool IsOpen => isOpen;
-    public bool IsInteractable => !isOpen && !isOpening && enabled && gameObject.activeInHierarchy;
+    public bool IsInteractable => !isOpening && enabled && gameObject.activeInHierarchy;
 
     private void Awake()
     {
@@ -145,64 +147,72 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (!IsInteractable || isOpening || isOpen)
+        if (!IsInteractable)
         {
             return;
         }
 
-        PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
-        if (inventory == null)
+        // Close: no key needed
+        if (isOpen)
         {
-            Debug.LogWarning($"KeyLockedDoor on '{gameObject.name}': No PlayerInventory found in scene. Cannot verify key '{requiredKeyID}'.", this);
+            StartCoroutine(SwingDoorRoutine(closedLocalRotation, false));
             return;
         }
 
-        if (inventory.HasItem(requiredKeyID))
+        // Open: key check only while still locked
+        if (requiresKey && isLocked)
         {
-            Debug.Log($"KeyLockedDoor on '{gameObject.name}': Key '{requiredKeyID}' verified in inventory. Unlocking and opening door.", this);
-            isLocked = false;
-            StartCoroutine(OpenDoorRoutine());
+            PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
+            if (inventory == null)
+            {
+                Debug.LogWarning($"KeyLockedDoor on '{gameObject.name}': No PlayerInventory found in scene. Cannot verify key '{requiredKeyID}'.", this);
+                return;
+            }
+
+            if (!inventory.HasItem(requiredKeyID))
+            {
+                Debug.LogWarning($"KeyLockedDoor on '{gameObject.name}': Door is locked. Requires key '{requiredKeyID}'.", this);
+                return;
+            }
         }
-        else
-        {
-            Debug.LogWarning($"KeyLockedDoor on '{gameObject.name}': Door is locked. Requires key '{requiredKeyID}'.", this);
-        }
+
+        isLocked = false;
+
+        Quaternion openRot = closedLocalRotation * Quaternion.AngleAxis(openAngle, rotationAxis);
+        StartCoroutine(SwingDoorRoutine(openRot, true));
     }
 
-    private IEnumerator OpenDoorRoutine()
+    private IEnumerator SwingDoorRoutine(Quaternion targetRot, bool opening)
     {
         isOpening = true;
         HideOutline();
 
-        Quaternion startRot = doorPanel.localRotation;
-        Quaternion targetRot = closedLocalRotation * Quaternion.AngleAxis(openAngle, rotationAxis);
-
-        float elapsed = 0f;
-        while (elapsed < openDuration)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / openDuration);
-            float smoothT = Mathf.SmoothStep(0f, 1f, t);
-            doorPanel.localRotation = Quaternion.Slerp(startRot, targetRot, smoothT);
-            yield return null;
-        }
-
-        doorPanel.localRotation = targetRot;
-        isOpening = false;
-        isOpen = true;
-
-        // Disable panel collider after opening so the player can pass freely
-        if (doorPanelCollider == null && doorPanel != null)
-        {
-            doorPanelCollider = doorPanel.GetComponent<BoxCollider>();
-        }
-
+        // Collider off for the whole swing (open or close)
         if (doorPanelCollider != null)
         {
             doorPanelCollider.enabled = false;
         }
 
-        Debug.Log($"KeyLockedDoor on '{gameObject.name}': Door successfully opened.", this);
+        Quaternion startRot = doorPanel.localRotation;
+        float elapsed = 0f;
+
+        while (elapsed < openDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / openDuration);
+            doorPanel.localRotation = Quaternion.Slerp(startRot, targetRot, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+
+        doorPanel.localRotation = targetRot;
+        isOpening = false;
+        isOpen = opening;
+
+        // Collider back on after the swing (open or closed)
+        if (doorPanelCollider != null)
+        {
+            doorPanelCollider.enabled = true;
+        }
     }
 
     private void OnDisable()
