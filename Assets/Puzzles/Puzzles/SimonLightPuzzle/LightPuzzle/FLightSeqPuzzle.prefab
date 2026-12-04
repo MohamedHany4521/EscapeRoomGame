@@ -1,0 +1,440 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &716607577781724354
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3798536166189465929}
+  m_Layer: 0
+  m_Name: FLightSeqPuzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3798536166189465929
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716607577781724354}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5002226, y: 0.4997774, z: 0.4997769, w: 0.500223}
+  m_LocalPosition: {x: -1.521, y: 1.068, z: 0.9683}
+  m_LocalScale: {x: 100.76956, y: 100, z: 93.81613}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 314969885576763439}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 89.949}
+--- !u!1001 &275922495838814148
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3798536166189465929}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00005
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00035
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0002
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99999976
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.00028795
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.00044547016
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.00044539565
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -0.033
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.051
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.051
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      propertyPath: m_Name
+      value: LightSeqPuzzle 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 578156482466702296, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1448373249872265345}
+    - targetCorrespondingSourceObject: {fileID: 578156482466702296, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3516841059602320559}
+    - targetCorrespondingSourceObject: {fileID: 578156482466702296, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4654977652870941937}
+    - targetCorrespondingSourceObject: {fileID: 2563705056479155998, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6404641999567482675}
+    - targetCorrespondingSourceObject: {fileID: 2563705056479155998, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3375368443869924027}
+    - targetCorrespondingSourceObject: {fileID: 2563705056479155998, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8600278052225465725}
+    - targetCorrespondingSourceObject: {fileID: -8896933815543115365, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 878011385604361368}
+    - targetCorrespondingSourceObject: {fileID: -8896933815543115365, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6499916695111701976}
+    - targetCorrespondingSourceObject: {fileID: -8896933815543115365, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5343756425666790287}
+    - targetCorrespondingSourceObject: {fileID: -7100277022242854338, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4777114210549394314}
+    - targetCorrespondingSourceObject: {fileID: -7100277022242854338, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2931614056625003569}
+    - targetCorrespondingSourceObject: {fileID: -7100277022242854338, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2996887566406984129}
+  m_SourcePrefab: {fileID: 100100000, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+--- !u!4 &314969885576763439 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+  m_PrefabInstance: {fileID: 275922495838814148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &528042492376297055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8896933815543115365, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+  m_PrefabInstance: {fileID: 275922495838814148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &878011385604361368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528042492376297055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+  ledObject: {fileID: 0}
+  offMaterial: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
+  onMaterial: {fileID: 2100000, guid: 2d37669725494dc49a3524b1c416fd70, type: 2}
+  buttonIndex: 2
+  buttonTop: {fileID: 0}
+  pressDirection: {x: 0, y: 0, z: -1}
+  pressDistance: 0.03
+  pressDuration: 0.08
+--- !u!114 &6499916695111701976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528042492376297055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &5343756425666790287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528042492376297055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 0}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: LEDButton, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  interactionPrompt: Press E to Play
+  promptUi: {fileID: 0}
+  interactionType: 5
+--- !u!1 &851813982137654300 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 578156482466702296, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+  m_PrefabInstance: {fileID: 275922495838814148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1448373249872265345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851813982137654300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 0}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: LEDButton, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  interactionPrompt: Press E to Play
+  promptUi: {fileID: 0}
+  interactionType: 5
+--- !u!114 &3516841059602320559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851813982137654300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+  ledObject: {fileID: 0}
+  offMaterial: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
+  onMaterial: {fileID: 2100000, guid: a42cd0628c7fd7d43a5e5b214dc47f92, type: 2}
+  buttonIndex: 0
+  buttonTop: {fileID: 0}
+  pressDirection: {x: 0, y: -0.01, z: 0}
+  pressDistance: 0.0002
+  pressDuration: 0.08
+--- !u!114 &4654977652870941937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851813982137654300}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!1 &2207601260945364474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7100277022242854338, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+  m_PrefabInstance: {fileID: 275922495838814148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4777114210549394314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2207601260945364474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+  ledObject: {fileID: 0}
+  offMaterial: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
+  onMaterial: {fileID: 2100000, guid: d55c7e69344bbc14cad61d770f1f4295, type: 2}
+  buttonIndex: 3
+  buttonTop: {fileID: 0}
+  pressDirection: {x: 0, y: 0, z: -1}
+  pressDistance: 0.03
+  pressDuration: 0.08
+--- !u!114 &2931614056625003569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2207601260945364474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &2996887566406984129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2207601260945364474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 0}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: LEDButton, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  interactionPrompt: Press E to Play
+  promptUi: {fileID: 0}
+  interactionType: 5
+--- !u!1 &2323956528024053978 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2563705056479155998, guid: 95ff581a794057d428fd68af9f3cf6fa, type: 3}
+  m_PrefabInstance: {fileID: 275922495838814148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6404641999567482675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2323956528024053978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb784dfba3220742a5d9c85da6c9cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LEDButton
+  ledObject: {fileID: 0}
+  offMaterial: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
+  onMaterial: {fileID: 2100000, guid: 52aad62eb95c5e04c954d9db42706a89, type: 2}
+  buttonIndex: 1
+  buttonTop: {fileID: 0}
+  pressDirection: {x: 0, y: 0, z: -1}
+  pressDistance: 0.03
+  pressDuration: 0.08
+--- !u!114 &3375368443869924027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2323956528024053978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &8600278052225465725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2323956528024053978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 0}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: LEDButton, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  interactionPrompt: Press E to Play
+  promptUi: {fileID: 0}
+  interactionType: 5

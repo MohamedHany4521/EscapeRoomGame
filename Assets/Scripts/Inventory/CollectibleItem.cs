@@ -20,16 +20,22 @@ public class CollectibleItem : MonoBehaviour, IInteractable
     [TextArea(2, 4)]
     [SerializeField] private string description;
 
+    [Tooltip("Icon displayed for this item in the inventory.")]
+    [SerializeField] private Sprite itemIcon;
+
     [Header("Visual Feedback")]
     [Tooltip("Outline component used for highlighting when looked at.")]
     [SerializeField] private Outline outline;
 
+    [SerializeField] private InteractableType interactionType;
+    public InteractableType InteractionType => interactionType;
     private bool isCollected = false;
 
     public string ItemID => itemID;
     public string DisplayName => displayName;
     public string ItemTag => itemTag;
     public string Description => description;
+    public Sprite ItemIcon => itemIcon;
     public Outline ItemOutline => outline;
     public bool IsCollected => isCollected;
 
@@ -97,7 +103,7 @@ public class CollectibleItem : MonoBehaviour, IInteractable
             return;
         }
 
-        InventoryItem item = new InventoryItem(itemID, displayName, itemTag, description);
+        InventoryItem item = new InventoryItem(itemID, displayName, itemTag, description, itemIcon);
         bool added = inventory.AddItem(item);
 
         if (added)
@@ -105,14 +111,11 @@ public class CollectibleItem : MonoBehaviour, IInteractable
             isCollected = true;
             HideOutline();
 
-            // Disable collider immediately to prevent further raycast hits before object destruction
             if (TryGetComponent<Collider>(out var col))
-            {
                 col.enabled = false;
-            }
 
-            Debug.Log($"CollectibleItem: Successfully collected '{displayName}' ({itemID}). Destroying world object.", this);
-            Destroy(gameObject);
+            Debug.Log($"CollectibleItem: Successfully collected '{displayName}' ({itemID}). Hiding world object.", this);
+            gameObject.SetActive(false);
         }
         else
         {

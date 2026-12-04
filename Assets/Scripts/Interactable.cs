@@ -1,42 +1,75 @@
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Rendering;
 
+[RequireComponent(typeof(Outline))]
 public class Interactable : MonoBehaviour, IInteractable
 {
-    [SerializeField] protected Outline outline;
+    [SerializeField] private Outline outline;
     [SerializeField] private UnityEvent onInteract;
+    [SerializeField] private string interactionPrompt = "Press E to interact";
+    [SerializeField] private UI promptUi; 
+    [SerializeField] private InteractableType interactionType;
+
+    private bool isInvoking;
+
+    public string InteractionPrompt => interactionPrompt;
+    public virtual bool IsInteractable => isActiveAndEnabled;
+    public InteractableType InteractionType => interactionType;
 
     private void OnEnable()
     {
         if (outline == null)
+        {
             outline = GetComponent<Outline>();
 
-        if (outline != null)
-            outline.enabled = false;
+            if (outline == null)
+                outline = GetComponentInChildren<Outline>(true);
+        }
+
+        HideOutline();
+    }
+
+    private void OnDisable()
+    {
+        HideOutline();
     }
 
     public void ShowOutline()
     {
-        if (outline == null)
+        if (outline != null && promptUi != null)
         {
-            Debug.LogWarning($"No Outline component assigned or found on {gameObject.name}");
-            return;
+            outline.enabled = true;
+            promptUi.SetInteractionText(interactionPrompt);
         }
-        outline.enabled = true;
+
     }
 
     public void HideOutline()
     {
-        if (outline != null)
+        if (outline != null && promptUi != null)
+        {
             outline.enabled = false;
+            promptUi.ClearInteractionText();
+        }
+            
     }
+
 
     public virtual void Interact()
-    {
-        Debug.Log($"Interacted with: {gameObject.name}");
-        onInteract?.Invoke();
-    }
 
-    public bool IsInteractable => gameObject.activeSelf && enabled;
+    {
+        if (!IsInteractable || isInvoking)
+            return;
+
+        isInvoking = true;
+
+        try
+        {
+            onInteract?.Invoke();
+        }
+        finally
+        {
+            isInvoking = false;
+        }
+    }
 }

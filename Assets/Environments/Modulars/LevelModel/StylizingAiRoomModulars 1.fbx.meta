@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c54af70c39142164cb3d4efea97f6879
+guid: 8cc1211a32f3e2c41a2979e64a8acc34
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,8 +7,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Cellings
-    second: {fileID: 2100000, guid: acc10e2fd328eb049b013fb65330e85a, type: 2}
+      name: BoxesFixtures
+    second: {fileID: 2100000, guid: 35898dbc9ffa1f448a92fc73286eaf4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor
+    second: {fileID: 2100000, guid: d7cee38e3374aab45a75779e542199e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 1248e299867e3e045bc2057e04b445c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SideWindow
+    second: {fileID: 2100000, guid: f0852347f1a00a6468017619043884c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SideWindowGlass
+    second: {fileID: 2100000, guid: db1c6443606b46940893277b2e18d4c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: body1
+    second: {fileID: 2100000, guid: 60cbc60b0584ac0438030731ff654322, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: eyeLight
+    second: {fileID: 2100000, guid: ba6e0641861868340b534eb77d21ece9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: limbs
+    second: {fileID: 2100000, guid: 9cefada7e758cd941bacf167ce4f04ec, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -40,7 +75,7 @@ ModelImporter:
     lODScreenPercentages: []
     globalScale: 1
     meshCompression: 0
-    addColliders: 1
+    addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     importPhysicalCameras: 1

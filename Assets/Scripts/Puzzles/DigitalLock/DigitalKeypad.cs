@@ -47,6 +47,12 @@ public class DigitalKeypad : MonoBehaviour
         UpdateDisplay();
     }
 
+    // Called by LEDSeq to set the generated code as the password
+    public void SetPassword(string password)
+    {
+        correctPassword = password;
+    }
+
     public void PressNumber(string number)
     {
         if (isShowingResult || currentInput.Length >= 9)
@@ -163,11 +169,10 @@ public class DigitalKeypad : MonoBehaviour
             color * screenIntensity
         );
     }
-    
+
     private void SetTextColor(Color color)
     {
         if (displayText != null)
             displayText.color = color;
     }
-
 }

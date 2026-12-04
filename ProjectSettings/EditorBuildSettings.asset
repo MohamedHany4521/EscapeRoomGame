@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Environments/ForEnvironmentTest.unity
+    guid: d3f965db44eaa6c41a5f393a725cff30
+  - enabled: 1
+    path: Assets/UI/UIScenes/LoseScreen.unity
+    guid: ec5765f1a67cf5e4fa5225c434ade282
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
