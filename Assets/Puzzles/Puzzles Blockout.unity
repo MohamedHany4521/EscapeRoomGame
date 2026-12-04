@@ -662,8 +662,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   playerCamera: {fileID: 132048755}
   playerReach: 3.5
-  interactionKey: 101
-  allowMouseClick: 1
+  normalCursor: {fileID: 0}
+  adjustCursor: {fileID: 0}
+  holdCursor: {fileID: 0}
+  examineCursor: {fileID: 0}
+  connectCableCursor: {fileID: 0}
+  interactCursor: {fileID: 0}
+  restartCursor: {fileID: 0}
+  cursorFadeInDuration: 0.35
+  cursorFadeOutDuration: 0.14
+  cursorPopStartScale: 0.55
+  cursorPopOvershoot: 1.12
 --- !u!1001 &157547889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -835,6 +844,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  interactionType: 0
 --- !u!4 &157547895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a1521550bf2cadd428278ca56db8256c, type: 3}
@@ -6793,6 +6803,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1289597408}
   m_CullTransparentMesh: 1
+--- !u!1001 &1323678124
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1160796023129968367, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_Name
+      value: KeyPadBlockOut (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.0411
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.96743155
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.298153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.4999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.49999985
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.50000024
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.50000024
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1968118639746438229, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 107f7c27b0be86049a0434c297d786ae, type: 3}
 --- !u!1 &1326097570
 GameObject:
   m_ObjectHideFlags: 0
@@ -9941,3 +10008,4 @@ SceneRoots:
   - {fileID: 1228416282}
   - {fileID: 204227942}
   - {fileID: 157547889}
+  - {fileID: 1323678124}
