@@ -6,11 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Environments/ForEnvironmentTest.unity
+    path: Assets/Environments/Level1.unity
     guid: d3f965db44eaa6c41a5f393a725cff30
-  - enabled: 1
+  - enabled: 0
     path: Assets/UI/UIScenes/LoseScreen.unity
     guid: ec5765f1a67cf5e4fa5225c434ade282
+  - enabled: 1
+    path: Assets/MainMenu/Scenes/MainMenu.unity
+    guid: f061dbacb0054c641b880a1d4cdace1d
+  - enabled: 1
+    path: Assets/MainMenu/Scenes/LoadingScene.unity
+    guid: e21ef5b4023d88c4fae0b0acff7bbffd
+  - enabled: 1
+    path: Assets/Win&LoseScreen/Scenes/WinScreen.unity
+    guid: 3f089914166764a4fbb3d2fb5d0ed563
+  - enabled: 1
+    path: Assets/Win&LoseScreen/Scenes/LoseScreen.unity
+    guid: 044f067ec65a81444b33f3f210134a39
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

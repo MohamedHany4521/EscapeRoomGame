@@ -15,11 +15,15 @@ public class TimeManager : MonoBehaviour
 
     [Header("On Time Up")]
     [SerializeField] private string _loseSceneName = "LoseScreen";
-    [SerializeField] private float _fadeDuration = 1.5f;
+    [SerializeField] private float _fadeOutDuration = 2.5f;
+    [SerializeField] private float _fadeInDuration = 2f;
 
     private bool _finished;
 
     public float TimeRemaining => _timeRemaining;
+
+    // Time left when the game ended (read by the end screen). -1 = unknown.
+    public static float LastTimeRemaining = -1f;
 
     private void Awake()
     {
@@ -42,7 +46,8 @@ public class TimeManager : MonoBehaviour
         if (_timeRemaining <= 0f)
         {
             _finished = true;
-            ScreenFader.Instance.FadeAndLoad(_loseSceneName, _fadeDuration);
+            LastTimeRemaining = 0f;
+            ScreenFader.Instance.FadeAndLoad(_loseSceneName, _fadeOutDuration, _fadeInDuration);
         }
     }
 
@@ -50,6 +55,7 @@ public class TimeManager : MonoBehaviour
     public void StopTimer()
     {
         _finished = true;
+        LastTimeRemaining = _timeRemaining;
     }
 
     private void UpdateTexts()

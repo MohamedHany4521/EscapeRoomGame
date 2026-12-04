@@ -1,6 +1,7 @@
 using System.Collections;
 using FPC_CPP.Runtime;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PuzzleFocusController : MonoBehaviour
 {
@@ -62,7 +63,21 @@ public class PuzzleFocusController : MonoBehaviour
     public bool IsTransitioning => currentState == FocusState.TransitioningIn || currentState == FocusState.TransitioningOut;
     public PuzzleInteractable CurrentPuzzle => currentPuzzle;
 
+    // Runs once at game start. Hooks scene loads so the controller is re-created in EVERY scene
+    // (a controller made in the main menu is destroyed when the level loads).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void RegisterSceneHook()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        EnsureControllerExists();
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureControllerExists();
+    }
+
     private static void EnsureControllerExists()
     {
         if (Instance == null && FindFirstObjectByType<PuzzleFocusController>() == null)
@@ -223,8 +238,8 @@ public class PuzzleFocusController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        float duration = currentPuzzle != null && currentPuzzle.CustomTransitionDuration > 0f 
-            ? currentPuzzle.CustomTransitionDuration 
+        float duration = currentPuzzle != null && currentPuzzle.CustomTransitionDuration > 0f
+            ? currentPuzzle.CustomTransitionDuration
             : defaultTransitionDuration;
 
         if (transitionCoroutine != null)
