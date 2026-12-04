@@ -28,27 +28,27 @@ Material:
     m_Ints: []
     m_Floats:
     - _AnimationSpeed: 1
-    - _Brightness: 1.35
-    - _Curvature: 0.004
-    - _FlickerStrength: 0.008
+    - _Brightness: 5
+    - _Curvature: 0.005
+    - _FlickerStrength: 0.027
     - _FlipX: 0
     - _FlipY: 0
-    - _NoiseStrength: 0.004
+    - _NoiseStrength: 0.0037
     - _Power: 1
     - _Progress: 0
-    - _ScanlineDensity: 160
-    - _ScanlineStrength: 0.15
+    - _ScanlineDensity: 32
+    - _ScanlineStrength: 1
     - _ScreenAspect: 3.2
     - _ShowHeader: 1
     - _ShowStatus: 1
     - _State: 0
-    - _Vignette: 0.15
+    - _Vignette: 1
     m_Colors:
     - _BackgroundColor: {r: 0.002, g: 0.011, b: 0.018, a: 1}
     - _CodeColor: {r: 0.28, g: 0.85, b: 0.95, a: 1}
     - _CodeDigits: {r: 0, g: 0, b: 0, a: 0}
     - _MainColor: {r: 0.025, g: 0.52, b: 0.62, a: 1}
-    - _UVScaleOffset: {r: 1.15, g: 3.34, b: -0.07, a: -1.17}
+    - _UVScaleOffset: {r: 1, g: 3.34, b: 0, a: -1.17}
     - _WarningColor: {r: 0.95, g: 0.4, b: 0.045, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
