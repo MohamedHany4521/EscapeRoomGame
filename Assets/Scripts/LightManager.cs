@@ -156,6 +156,8 @@ public class LightManager : MonoBehaviour
     [SerializeField] private bool startLightsOff = true;
 
     [Header("Flicker")]
+    [Tooltip("If true, TurnOnLights() flickers the lights before they stay on (use for power coming on).")]
+    [SerializeField] private bool flickerOnPowerOn = false;
     [SerializeField, Min(1)] private int flickerCount = 3;
     [Tooltip("Shortest time in seconds for an on or off pulse.")]
     [SerializeField, Min(0.01f)] private float minInterval = 0.15f;
@@ -169,6 +171,8 @@ public class LightManager : MonoBehaviour
     [SerializeField] private bool showGameButtons = true;
     [Tooltip("Optional custom Yes/No panel. The built-in buttons create their own prompt when this is empty.")]
     [SerializeField] private GameObject flickerPrompt;
+
+    public bool FlickerOnPowerOn => flickerOnPowerOn;
 
     private GameObject controlsCanvas;
     private bool[] statesAfterFlicker;
@@ -231,7 +235,19 @@ public class LightManager : MonoBehaviour
         }
     }
 
+    // Power comes on: flickers first if Flicker On Power On is true, otherwise instant.
     public void TurnOnLights()
+    {
+        if (flickerOnPowerOn)
+        {
+            StartFlicker(true);
+            return;
+        }
+
+        TurnOnLightsInstant();
+    }
+
+    private void TurnOnLightsInstant()
     {
         Initialize();
         ShowPrompt(false);
@@ -250,7 +266,13 @@ public class LightManager : MonoBehaviour
     // Connect a player-facing On button to this method.
     public void TurnOnAndAskToFlicker()
     {
-        TurnOnLights();
+        if (flickerOnPowerOn)
+        {
+            TurnOnLights();
+            return;
+        }
+
+        TurnOnLightsInstant();
         if (flickerPrompt == null)
         {
             if (showGameButtons && controlsCanvas == null)
@@ -272,6 +294,11 @@ public class LightManager : MonoBehaviour
 
     public void FlickerLights()
     {
+        StartFlicker(false);
+    }
+
+    private void StartFlicker(bool forceStayOn)
+    {
         Initialize();
         ShowPrompt(false);
         if (!isActiveAndEnabled || activeFlicker != null || lamps.Count == 0)
@@ -283,7 +310,7 @@ public class LightManager : MonoBehaviour
         for (int i = 0; i < lamps.Count; i++)
         {
             Lamp lamp = lamps[i];
-            statesAfterFlicker[i] = stayOnAfterFlicker || (lamp != null && lamp.IsOn);
+            statesAfterFlicker[i] = forceStayOn || stayOnAfterFlicker || (lamp != null && lamp.IsOn);
         }
 
         // Set the handle first because activating a target can invoke its OnEnable immediately.
@@ -396,7 +423,7 @@ public class LightManager : MonoBehaviour
         question.alignment = TextAnchor.MiddleLeft;
         question.raycastTarget = false;
         AddButton(flickerPrompt.transform, "Yes", 12, 40, FlickerLights);
-        AddButton(flickerPrompt.transform, "No", 116, 40, TurnOnLights);
+        AddButton(flickerPrompt.transform, "No", 116, 40, TurnOnLightsInstant);
         ShowPrompt(false);
     }
 
@@ -458,7 +485,8 @@ internal sealed class LightManagerInspector : Editor
             if (GUILayout.Button("On"))
             {
                 manager.TurnOnLights();
-                if (EditorUtility.DisplayDialog("Light Manager", "Flicker after turning on?", "Yes", "No"))
+                if (!manager.FlickerOnPowerOn &&
+                    EditorUtility.DisplayDialog("Light Manager", "Flicker after turning on?", "Yes", "No"))
                     manager.FlickerLights();
             }
 

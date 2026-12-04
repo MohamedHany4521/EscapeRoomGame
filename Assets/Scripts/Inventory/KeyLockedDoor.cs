@@ -16,6 +16,9 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [Tooltip("If false, the door opens without a key.")]
     [SerializeField] private bool requiresKey = false;
 
+    [Tooltip("If true, the door cannot be opened at all (jammed/blocked), even with the key.")]
+    [SerializeField] private bool cantOpen = false;
+
     [Header("Door References")]
     [Tooltip("The movable door panel child Transform (SM_Door_01). Frame remains stationary.")]
     [SerializeField] private Transform doorPanel;
@@ -42,14 +45,34 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
     [Header("State")]
     [SerializeField] private bool isLocked = true;
     [SerializeField] private bool isOpen = false;
-    [SerializeField] private InteractableType interactionType;
-    public InteractableType InteractionType => interactionType;
+
+    [Header("Interaction Types")]
+    [Tooltip("Interaction type used while the door can be opened.")]
+    [SerializeField] private InteractableType openState;
+
+    [Tooltip("Interaction type used while the door is locked (cantOpen = true).")]
+    [SerializeField] private InteractableType closeState;
+
+    public InteractableType InteractionType => cantOpen ? closeState : openState;
 
     private bool isOpening = false;
     private Quaternion closedLocalRotation;
 
     public bool IsLocked => isLocked;
     public bool IsOpen => isOpen;
+    public bool CantOpen => cantOpen;
+
+    // Call from other scripts/UnityEvents to block or allow opening
+    public void SetCantOpen(bool value)
+    {
+        cantOpen = value;
+    }
+
+    // Unlocks the door: cantOpen = false, interaction type switches back to openState
+    public void UnlockDoor()
+    {
+        cantOpen = false;
+    }
     public bool IsInteractable => !isOpening && enabled && gameObject.activeInHierarchy;
 
     private void Awake()
@@ -156,6 +179,13 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
         if (isOpen)
         {
             StartCoroutine(SwingDoorRoutine(closedLocalRotation, false));
+            return;
+        }
+
+        // Can't open: blocked regardless of key
+        if (cantOpen)
+        {
+            Debug.Log($"KeyLockedDoor on '{gameObject.name}': Door can't be opened.", this);
             return;
         }
 
