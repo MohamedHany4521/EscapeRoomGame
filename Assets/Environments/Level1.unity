@@ -16575,6 +16575,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7ecdab74c8faaab458a426636b53e4cd, type: 2}
+    - target: {fileID: -1374298599685937841, guid: ff0a0e7d5f9e10e4bb391ff620a02551, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.01225
+      objectReference: {fileID: 0}
+    - target: {fileID: -1374298599685937841, guid: ff0a0e7d5f9e10e4bb391ff620a02551, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00007
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ff0a0e7d5f9e10e4bb391ff620a02551, type: 3}
       propertyPath: m_Name
       value: KeySafe
@@ -23161,7 +23169,7 @@ MonoBehaviour:
   - {fileID: 1873656112}
   - {fileID: 258475879}
   _minutes: 15
-  _seconds: 0
+  _seconds: 2
   _loseSceneName: LoseScreen
   _fadeOutDuration: 2.5
   _fadeInDuration: 2
