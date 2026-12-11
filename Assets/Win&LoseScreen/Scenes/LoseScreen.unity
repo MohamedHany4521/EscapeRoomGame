@@ -494,9 +494,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ad18b572f0b1d8448a0665e983875f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndScreen
-  _gameSceneName: GameScene
+  _gameSceneName: Level1
   _menuSceneName: MainMenu
-  _useLoadingScreen: 1
+  _useLoadingScreen: 0
   _loadingSceneName: LoadingScreen
   _fadeOutDuration: 1.5
   _fadeInDuration: 1.5
