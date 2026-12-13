@@ -22,6 +22,7 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
     [Header("Interaction Feedback")]
     [Tooltip("Assign the same UI component used by Interactable. If empty, the drawer looks for an active UI in the scene when feedback is needed.")]
     [SerializeField] private UI promptUi;
+    [SerializeField] private string interactionPrompt = "Press E to interact";
 
     [Header("State")]
     [Tooltip("Current open state of the drawer.")]
@@ -72,6 +73,8 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
     public float SlideDuration => slideDuration;
     public bool IsInteractable => !isAnimating && (canBeClosed || !isOpen) && enabled && gameObject.activeInHierarchy;
     public InteractableType InteractionType => interactionType;
+    public string InteractionPrompt => interactionPrompt;
+
 
     private void Awake()
     {
@@ -231,6 +234,9 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
         if (outline != null)
         {
             outline.enabled = true;
+            promptUi.SetInteractionText(interactionPrompt);
+            isShowingFeedback = true;
+
         }
     }
 
@@ -246,7 +252,8 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
         {
             if (promptUi != null)
             {
-                promptUi.ClearInteractionText();
+                promptUi?.ClearInteractionText();
+
             }
 
             isShowingFeedback = false;

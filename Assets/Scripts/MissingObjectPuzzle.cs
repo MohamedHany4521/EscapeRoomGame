@@ -8,57 +8,71 @@ using UnityEngine.Serialization;
 /// </summary>
 public class MissingObjectPuzzle : MonoBehaviour
 {
-    [Header("Phase 1: Fuses")]
+    [Header("Phase 1: Cable")]
     // FormerlySerializedAs keeps your existing slots and events from before the split
-    [FormerlySerializedAs("slots")]
-    [SerializeField] private MissingPartSlot[] fuseSlots;
+    [FormerlySerializedAs("Cable slot")]
+    [SerializeField] private MissingPartSlot[] cableSlots;
 
     [FormerlySerializedAs("onPuzzleCompleted")]
-    [SerializeField] private UnityEvent onFusesCompleted;
+    [SerializeField] private UnityEvent onCableCompleted;
 
-    [Header("Phase 2: Other parts (disks, cable...)")]
-    [SerializeField] private MissingPartSlot[] otherSlots;
-    [SerializeField] private UnityEvent onOthersCompleted;
+    [Header("Phase 2: Disks")]
+    [SerializeField] private MissingPartSlot[] DisksSlots;
+    [SerializeField] private UnityEvent onDisksCompleted;
+
+    [Header("Phase 2: Fuses")]
+    [SerializeField] private MissingPartSlot[] fuseSlots;
+    [SerializeField] private UnityEvent onFusesCompleted;
 
     [Header("Everything Done")]
     [Tooltip("Fires once when every phase that has slots is complete.")]
     [SerializeField] private UnityEvent onAllCompleted;
 
     private bool fusesCompleted;
-    private bool othersCompleted;
+    private bool disksCompleted;
+    private bool cableCompleted;
     private bool allCompleted;
 
     public bool FusesCompleted => fusesCompleted;
-    public bool OthersCompleted => othersCompleted;
+    public bool DisksCompleted => disksCompleted;
+    public bool CableCompleted => cableCompleted;
     public bool AllCompleted => allCompleted;
 
     public void CheckCompleted()
     {
+        if (!CableCompleted && AllFilled(cableSlots))
+        {
+            cableCompleted = true;
+            onCableCompleted?.Invoke();
+        }
+
+        if (!disksCompleted && AllFilled(DisksSlots))
+        {
+            disksCompleted = true;
+            onDisksCompleted?.Invoke();
+        }
+
         if (!fusesCompleted && AllFilled(fuseSlots))
         {
             fusesCompleted = true;
             onFusesCompleted?.Invoke();
         }
 
-        if (!othersCompleted && AllFilled(otherSlots))
-        {
-            othersCompleted = true;
-            onOthersCompleted?.Invoke();
-        }
-
         if (allCompleted)
             return;
 
+        bool hasCable = HasSlots(cableSlots);
+        bool hasDisks = HasSlots(DisksSlots);
         bool hasFuses = HasSlots(fuseSlots);
-        bool hasOthers = HasSlots(otherSlots);
 
-        if (!hasFuses && !hasOthers)
+        if (!hasCable && !hasDisks && !hasFuses)
             return;
 
+        bool cableDone = !hasCable || cableCompleted;
+        bool disksDone = !hasDisks || disksCompleted;
         bool fusesDone = !hasFuses || fusesCompleted;
-        bool othersDone = !hasOthers || othersCompleted;
 
-        if (fusesDone && othersDone)
+        if (cableDone && disksDone && fusesDone)
         {
             allCompleted = true;
             onAllCompleted?.Invoke();

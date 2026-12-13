@@ -24,6 +24,13 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
     [SerializeField] private UnityEvent onFocusExit;
     [SerializeField] private InteractableType interactionType;
     public InteractableType InteractionType => interactionType;
+
+    [Header("Interaction Prompt")]
+    [SerializeField] private string interactionPrompt = "Press E to interact";
+    [SerializeField] private UI promptUi;
+
+
+    public string InteractionPrompt => interactionPrompt;
     public Transform FocusPoint
     {
         get
@@ -119,13 +126,18 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
     public void ShowOutline()
     {
         if (outline != null && IsInteractable)
+        {
             outline.enabled = true;
+            promptUi?.SetInteractionText(interactionPrompt);
+        }
     }
 
     public void HideOutline()
     {
         if (outline != null)
             outline.enabled = false;
+
+        promptUi?.ClearInteractionText();
     }
 
     public void Interact()

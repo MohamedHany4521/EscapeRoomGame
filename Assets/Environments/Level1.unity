@@ -235,6 +235,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 9914021}
   outline: {fileID: 9914023}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -396,6 +397,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a1521550bf2cadd428278ca56db8256c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 18267078}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a1521550bf2cadd428278ca56db8256c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 18267082}
   m_SourcePrefab: {fileID: 100100000, guid: a1521550bf2cadd428278ca56db8256c, type: 3}
 --- !u!1 &18267072 stripped
 GameObject:
@@ -542,7 +546,7 @@ MonoBehaviour:
   focusTarget: {fileID: 0}
   puzzleName: Puzzle1
   customTransitionDuration: 0.84
-  outline: {fileID: 0}
+  outline: {fileID: 18267082}
   onFocusEnter:
     m_PersistentCalls:
       m_Calls:
@@ -597,7 +601,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  interactionType: 0
+  interactionType: 5
+  interactionPrompt: Use arrows and numbers to fix it
+  promptUi: {fileID: 1392667618}
+--- !u!114 &18267082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18267072}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 0}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &22014628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1478,6 +1502,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_DiskCartridge_03
       objectReference: {fileID: 0}
+    - target: {fileID: 5256433114020939573, guid: adbe5dc0666fcf64493033e364646124, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 7790508344207721485, guid: adbe5dc0666fcf64493033e364646124, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.90737414
@@ -1809,6 +1837,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 98410060}
   outline: {fileID: 98410062}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -2938,6 +2967,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 637311654}
   outline: {fileID: 637311653}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -3003,6 +3033,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 637311654}
   outline: {fileID: 637311653}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -3567,6 +3598,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 195341980}
   outline: {fileID: 195341982}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -3685,6 +3717,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 199876213}
   m_Mesh: {fileID: 2636063144235992486, guid: 34f6569e41416464f8a5c40cb6e92bcc, type: 3}
+--- !u!1 &203939171
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 203939172}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &203939172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203939171}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: -0, y: -0.00967, z: -0.0037}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1476760530}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
 --- !u!1 &207457742 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 716607577781724354, guid: 23573387803e09941998e920e1e8ab34, type: 3}
@@ -4768,6 +4831,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   interactionType: 3
+  interactionPrompt: Press E to interact
+  promptUi: {fileID: 0}
 --- !u!114 &289338169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5663,6 +5728,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 342964601}
   outline: {fileID: 342964603}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -5708,11 +5774,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a92479cff47f1d41a58adf9d44f79e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissingObjectPuzzle
-  fuseSlots:
-  - {fileID: 622202198}
-  - {fileID: 180443018}
-  - {fileID: 1328218287}
-  onFusesCompleted:
+  cableSlots:
+  - {fileID: 1803671662}
+  onCableCompleted:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1223354204}
@@ -5799,14 +5863,44 @@ MonoBehaviour:
           m_StringArgument: 001
           m_BoolArgument: 1
         m_CallState: 2
-  otherSlots:
+  DisksSlots:
   - {fileID: 338996010}
   - {fileID: 8863971}
   - {fileID: 604625567}
-  - {fileID: 1803671662}
-  onOthersCompleted:
+  onDisksCompleted:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1933958057}
+        m_TargetAssemblyTypeName: ObjectiveManager, Assembly-CSharp
+        m_MethodName: CompleteObjective
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 002
+          m_BoolArgument: 0
+        m_CallState: 2
+  fuseSlots:
+  - {fileID: 622202198}
+  - {fileID: 180443018}
+  - {fileID: 1328218287}
+  onFusesCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1933958057}
+        m_TargetAssemblyTypeName: ObjectiveManager, Assembly-CSharp
+        m_MethodName: CompleteObjective
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 003
+          m_BoolArgument: 0
+        m_CallState: 2
   onAllCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -5899,6 +5993,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 346513555}
   outline: {fileID: 346513557}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -6705,6 +6800,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 4324234192724627311, guid: ba566d0f7f49ce3479c37b8df43f9266, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 4420618906604436340, guid: ba566d0f7f49ce3479c37b8df43f9266, type: 3}
       propertyPath: m_LocalScale.x
       value: 142.43
@@ -6810,6 +6909,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 419083959}
   outline: {fileID: 419083961}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -6854,6 +6954,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 3517806391314639298, guid: 485d52e99feb290479fd5dc0b0e922bb, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 8009964820173419140, guid: 485d52e99feb290479fd5dc0b0e922bb, type: 3}
       propertyPath: m_LocalScale.x
       value: 211.9525
@@ -6968,6 +7072,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 07fe1a68c60915f4aa3da3479a4c1e63, type: 2}
     - target: {fileID: 1448373249872265345, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 420699335}
+    - target: {fileID: 1448373249872265345, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 1448373249872265345, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
@@ -6999,6 +7111,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2996887566406984129, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 420699332}
+    - target: {fileID: 2996887566406984129, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
     - target: {fileID: 2996887566406984129, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -7096,6 +7216,14 @@ PrefabInstance:
       value: -0.01
       objectReference: {fileID: 0}
     - target: {fileID: 5343756425666790287, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 420699333}
+    - target: {fileID: 5343756425666790287, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 5343756425666790287, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
@@ -7168,6 +7296,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
     - target: {fileID: 8600278052225465725, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: outline
+      value: 
+      objectReference: {fileID: 420699334}
+    - target: {fileID: 8600278052225465725, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 8600278052225465725, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
@@ -7193,11 +7329,23 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 04d375e50ff5d6d4387d2457a25e68d7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 314969885576763439, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1526182140}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 716607577781724354, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       insertIndex: -1
       addedObject: {fileID: 207457746}
+    - targetCorrespondingSourceObject: {fileID: 1086827514167280277, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615654309}
+    - targetCorrespondingSourceObject: {fileID: 1086827514167280277, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615654308}
+    - targetCorrespondingSourceObject: {fileID: 1086827514167280277, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615654310}
     - targetCorrespondingSourceObject: {fileID: 851813982137654300, guid: 23573387803e09941998e920e1e8ab34, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1289353473}
@@ -7211,6 +7359,60 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2078352685}
   m_SourcePrefab: {fileID: 100100000, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+--- !u!1 &420699330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1086827514167280277, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &420699331 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 314969885576763439, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &420699332 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2931614056625003569, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2078352678}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+--- !u!114 &420699333 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6499916695111701976, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079278778}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+--- !u!114 &420699334 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3375368443869924027, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266626008}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+--- !u!114 &420699335 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4654977652870941937, guid: 23573387803e09941998e920e1e8ab34, type: 3}
+  m_PrefabInstance: {fileID: 420699329}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289353466}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
 --- !u!4 &426252719 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 48039723870572353, guid: 7eb0b59c568254e4988498a3beba6627, type: 3}
@@ -8680,7 +8882,7 @@ MonoBehaviour:
   itemTag: KeyRoom
   description: 
   itemIcon: {fileID: 691803746, guid: fec141868405b6e4db37d92bae10be7c, type: 3}
-  outline: {fileID: 0}
+  outline: {fileID: 556392792}
   interactionType: 2
 --- !u!65 &556392795
 BoxCollider:
@@ -9025,6 +9227,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 568106332}
   outline: {fileID: 568106330}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -9790,6 +9993,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 637311654}
   outline: {fileID: 637311653}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -9879,7 +10083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Find Fuses And Get The Power Back
+  m_text: Connect the missing Cable
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 79dfb0b22d716fb409bbd7bccd65198c, type: 2}
   m_sharedMaterial: {fileID: 440134293252096, guid: 79dfb0b22d716fb409bbd7bccd65198c, type: 2}
@@ -10427,6 +10631,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 718301317}
   outline: {fileID: 718301316}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -10943,7 +11148,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Connect the messing Caple
+  m_text: 'Find Fuses '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 79dfb0b22d716fb409bbd7bccd65198c, type: 2}
   m_sharedMaterial: {fileID: 440134293252096, guid: 79dfb0b22d716fb409bbd7bccd65198c, type: 2}
@@ -11133,6 +11338,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 787086734}
   outline: {fileID: 787086736}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -11225,6 +11431,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 1182142429175772644, guid: 549ef82907117b74ab49b76a7ef03024, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 5626659308325279346, guid: 549ef82907117b74ab49b76a7ef03024, type: 3}
       propertyPath: m_Name
       value: Sm_Fuse_01.005
@@ -11456,22 +11666,90 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2831425810596842975, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 2831425810596842975, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing disk
+      objectReference: {fileID: 0}
     - target: {fileID: 2847709095623578671, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 3523883466292862853, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 3523883466292862853, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing disk
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522828016600333141, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 4522828016600333141, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing fuse
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694741531825084062, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 4694741531825084062, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing fuse
+      objectReference: {fileID: 0}
+    - target: {fileID: 4996624695464408060, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 4996624695464408060, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing disk
       objectReference: {fileID: 0}
     - target: {fileID: 5180020670302299757, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6287378158495254455, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 6287378158495254455, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Add the missing fuse
+      objectReference: {fileID: 0}
+    - target: {fileID: 7660015761341946060, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: promptUi
+      value: 
+      objectReference: {fileID: 1392667618}
+    - target: {fileID: 7660015761341946060, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      propertyPath: interactionPrompt
+      value: Connect the missing Cable
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1157256392568376499, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 357564809300396649, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 203939172}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1351283298150777521, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
       insertIndex: 1
       addedObject: {fileID: 343208597}
+    - targetCorrespondingSourceObject: {fileID: 2266549580496545071, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1476760534}
+    - targetCorrespondingSourceObject: {fileID: 2266549580496545071, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1476760533}
+    - targetCorrespondingSourceObject: {fileID: 2266549580496545071, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1476760535}
   m_SourcePrefab: {fileID: 100100000, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
 --- !u!1 &835358493
 GameObject:
@@ -12366,6 +12644,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 889575950}
   outline: {fileID: 889575948}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -12580,6 +12859,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 913746614}
   outline: {fileID: 913746612}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -13036,6 +13316,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 949215739}
   outline: {fileID: 949215740}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -13552,6 +13833,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 963451747}
   outline: {fileID: 963451745}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -13890,6 +14172,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 999672498}
   outline: {fileID: 999672500}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -14490,6 +14773,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1110681305}
   outline: {fileID: 1110681307}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -15042,6 +15326,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1202652397}
   outline: {fileID: 1202652399}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -15298,6 +15583,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1219706028}
   outline: {fileID: 1219706030}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -15735,6 +16021,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 3564304341256364423, guid: 92484fb628cc85f4a861eb064ddf1283, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 4688369794983347457, guid: 92484fb628cc85f4a861eb064ddf1283, type: 3}
       propertyPath: outline
       value: 
@@ -16279,6 +16569,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 5679012354429798155, guid: 4c09304a51210904ca37bc6e30448e76, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 6450830202073185249, guid: 4c09304a51210904ca37bc6e30448e76, type: 3}
       propertyPath: m_Name
       value: Sm_Fuse_01.003
@@ -16475,6 +16769,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1335043125}
   outline: {fileID: 1335043124}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -17415,6 +17710,10 @@ PrefabInstance:
       propertyPath: promptUi
       value: 
       objectReference: {fileID: 1392667618}
+    - target: {fileID: 6617303138358492864, guid: 27ca032feefc49b499691a93375b7a7c, type: 3}
+      propertyPath: interactionPrompt
+      value: Press E to collect
+      objectReference: {fileID: 0}
     - target: {fileID: 6783638218979791557, guid: 27ca032feefc49b499691a93375b7a7c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8282904
@@ -18252,6 +18551,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1431118832}
   outline: {fileID: 1431118834}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -18624,6 +18924,74 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7007245153493154928, guid: 8cc1211a32f3e2c41a2979e64a8acc34, type: 3}
+--- !u!1 &1476760529 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2266549580496545071, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+  m_PrefabInstance: {fileID: 831606413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1476760530 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 357564809300396649, guid: 673fc5ea98c9e90489fda55074090c14, type: 3}
+  m_PrefabInstance: {fileID: 831606413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1476760533
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476760529}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.015531922, y: 0.0031466184, z: 0.0044914456}
+  m_Center: {x: 0.0003831681, y: 0.0014230969, z: -0.00066679827}
+--- !u!114 &1476760534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476760529}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 0}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &1476760535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476760529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 1476760534}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  interactionPrompt: Add missing parts
+  promptUi: {fileID: 1392667618}
+  interactionType: 3
 --- !u!64 &1477675929
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18918,6 +19286,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.00023842155, y: 0.001713781, z: 0.0010547017}
   m_Center: {x: -0.014889661, y: 0.0010015406, z: -0.000594362}
+--- !u!1 &1526182139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1526182140}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1526182140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526182139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: -0.00048, y: -0.00888, z: -0.00066}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 420699331}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
 --- !u!1 &1526447024 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8551488792858357273, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
@@ -18944,6 +19343,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1526447031}
   outline: {fileID: 1526447030}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -20200,6 +20600,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1613157781}
   outline: {fileID: 1613157783}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -20266,6 +20667,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1613157784}
   outline: {fileID: 1613157786}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -20299,6 +20701,71 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1447295597880042304, guid: 23573387803e09941998e920e1e8ab34, type: 3}
   m_PrefabInstance: {fileID: 420699329}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1615654308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420699330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604a43441e25435e884dd32746532bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleInteractable
+  focusPoint: {fileID: 1526182140}
+  focusTarget: {fileID: 0}
+  puzzleName: Puzzle
+  customTransitionDuration: 0.84
+  outline: {fileID: 1615654310}
+  onFocusEnter:
+    m_PersistentCalls:
+      m_Calls: []
+  onFocusExit:
+    m_PersistentCalls:
+      m_Calls: []
+  interactionType: 5
+  interactionPrompt: Press E to play
+  promptUi: {fileID: 1392667618}
+--- !u!65 &1615654309
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420699330}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0072825057, y: 0.0039726766, z: 0.005342316}
+  m_Center: {x: -0.000008717028, y: -0.00034860914, z: 0.0016391363}
+--- !u!114 &1615654310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420699330}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 0}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &1619891685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20686,6 +21153,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1643783810}
   outline: {fileID: 1643783812}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -21392,6 +21860,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1736371749}
   outline: {fileID: 1736371751}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -21966,6 +22435,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1776201347}
   outline: {fileID: 1776201342}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -22189,6 +22659,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1797593062}
   outline: {fileID: 1797593064}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -22255,6 +22726,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1797593065}
   outline: {fileID: 1797593067}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -22467,6 +22939,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1807024353}
   outline: {fileID: 1807024354}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -22581,6 +23054,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 1814077675}
   outline: {fileID: 1814077677}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
@@ -23974,13 +24448,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
   objectives:
   - id: 001
-    text: Find Fuses And Get The Power Back
+    text: Connect the missing Cable
     label: {fileID: 670635279}
   - id: 002
-    text: '
-
-'
-    label: {fileID: 0}
+    text: Find Data Slots
+    label: {fileID: 771062110}
+  - id: 003
+    text: 'Find Fuses '
+    label: {fileID: 774466463}
   activeColor: {r: 0.5, g: 0.9, b: 1, a: 1}
   completedColor: {r: 0.5019608, g: 0.90196085, b: 1, a: 1}
   strikeThroughCompleted: 1
@@ -24882,6 +25357,7 @@ MonoBehaviour:
   drawerCollider: {fileID: 2077144896}
   outline: {fileID: 2077144898}
   promptUi: {fileID: 1392667618}
+  interactionPrompt: Press E to open
   isOpen: 0
   requiresKey: 0
   requiredKeyID: 
