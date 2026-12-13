@@ -89,21 +89,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f23ae7f0155a7434c872d1c04bce1584, type: 3}
   m_Name: ScreenSpaceOutlines
   m_EditorClassIdentifier: Assembly-CSharp::ScreenSpaceOutlines
-  m_Active: 0
-  renderPassEvent: 400
+  m_Active: 1
+  renderPassEvent: 250
   outlinesLayerMask:
     serializedVersion: 2
     m_Bits: 55
   outlineSettings:
     outlineColor: {r: 0, g: 0, b: 0, a: 1}
-    outlineScale: 1.5
-    depthThreshold: 52.4
-    robertsCrossMultiplier: 276
+    outlineScale: 10
+    depthThreshold: 70.9
+    robertsCrossMultiplier: 360
     normalThreshold: 1
-    steepAngleThreshold: 0
-    steepAngleMultiplier: 500
+    steepAngleThreshold: 2
+    steepAngleMultiplier: 0
     colorFormat: 0
-    depthBufferBits: 0
+    depthBufferBits: 2
     filterMode: 1
     backgroundColor: {r: 0, g: 0, b: 0, a: 0}
     perObjectData: 0

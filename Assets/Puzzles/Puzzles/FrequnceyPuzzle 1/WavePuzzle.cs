@@ -9,6 +9,16 @@ public class WavePuzzle : MonoBehaviour
     [Header("Control")]
     public bool isActive = false;
 
+    [Header("Input")]
+    public float phaseSpeedMult = 0.6f;     // phase turns slower
+    public float fineMult = 0.25f;          // hold Shift = fine adjust
+    public Outline[] knobOutlines;          // amp, freq, phase (leave disabled in Inspector)
+
+    [Header("UI")]
+    public CanvasGroup uiRoot;              // parent of all 3 panels
+    public CanvasGroup[] knobPanels;        // amp, freq, phase
+    public float fadeTime = 0.25f;
+
     [Header("Knob Degrees")]
     public float turnSpeed = 120f;          // degrees per second
     public float minAngle = -135f;          // amp + freq limits
@@ -36,8 +46,8 @@ public class WavePuzzle : MonoBehaviour
     public AudioClip solvedClip;
     public float tickEveryDegrees = 15f;
     public float humVolume = 0.25f;
-    public Vector2 humPitch = new(0.7f, 1.8f);     // frequency knob: min..max pitch
-    public Vector2 humVolumeRange = new(0.05f, 0.4f); // amplitude knob: min..max volume
+    public Vector2 humPitch = new(0.7f, 1.8f);          // frequency knob: min..max pitch
+    public Vector2 humVolumeRange = new(0.05f, 0.4f);   // amplitude knob: min..max volume
 
     public UnityEvent onSolved;
 
@@ -49,6 +59,9 @@ public class WavePuzzle : MonoBehaviour
     bool solved;
     MaterialPropertyBlock mpb;
 
+    float rootA;
+    float[] panelA = new float[3];
+
     // values from knob angles
     float Amp => Mathf.Lerp(ampRange.x, ampRange.y, Mathf.InverseLerp(minAngle, maxAngle, ang[0]));
     float Freq => Mathf.Lerp(freqRange.x, freqRange.y, Mathf.InverseLerp(minAngle, maxAngle, ang[1]));
@@ -57,7 +70,7 @@ public class WavePuzzle : MonoBehaviour
     // error in % of each knob's range
     float AmpErr => Mathf.Abs(Amp - targetAmp) / (ampRange.y - ampRange.x) * 100f;
     float FreqErr => Mathf.Abs(Freq - targetFreq) / (freqRange.y - freqRange.x) * 100f;
-    float PhaseErr => Mathf.Abs(Mathf.DeltaAngle(Phase * 360f, targetPhase * 360f)) / 180f * 100f;
+    float PhaseErr => Mathf.Abs(Mathf.DeltaAngle(Phase * 360f, targetPhase * 360f)) / 360f * 100f;
 
     // overall error = worst of the three
     public float ErrorPercent => Mathf.Max(AmpErr, FreqErr, PhaseErr);
@@ -78,6 +91,12 @@ public class WavePuzzle : MonoBehaviour
 
         if (hum) { hum.loop = true; if (isActive) hum.Play(); }
         ApplyAll();
+        Highlight();
+
+        // UI start state: root hidden, only the selected panel ready
+        if (uiRoot) uiRoot.alpha = 0f;
+        for (int i = 0; i < knobPanels.Length && i < 3; i++)
+            if (knobPanels[i]) { panelA[i] = i == selected ? 1f : 0f; knobPanels[i].alpha = panelA[i]; }
     }
 
     public void SetActive(bool value)
@@ -88,6 +107,7 @@ public class WavePuzzle : MonoBehaviour
             if (value && !solved) hum.Play();
             else hum.Pause();
         }
+        Highlight();
     }
 
     public void RandomizeTarget()
@@ -116,21 +136,32 @@ public class WavePuzzle : MonoBehaviour
         if (randomizeTarget) RandomizeTarget();
         ApplyAll();
         if (hum && isActive) hum.Play();
+        Highlight();
     }
 
     void Update()
     {
+        FadeUI();   // runs even when inactive so fade-out finishes
+
         if (solved || !isActive) return;
 
+        // select knob
+        int prevSel = selected;
         if (Input.GetKeyDown(KeyCode.Alpha1)) selected = 0;
         if (Input.GetKeyDown(KeyCode.Alpha2)) selected = 1;
         if (Input.GetKeyDown(KeyCode.Alpha3)) selected = 2;
         if (Input.GetKeyDown(KeyCode.Tab)) selected = (selected + 1) % 3;
+        if (prevSel != selected) Highlight();
 
-        float input = Input.GetAxis("Horizontal") + Input.GetAxis("Mouse ScrollWheel") * 5f;
+        // turn: arrow keys (raw, no smoothing) + scroll wheel
+        float input = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f)
+                    - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f)
+                    + Input.GetAxis("Mouse ScrollWheel") * 5f;
         if (Mathf.Abs(input) < 0.001f) return;
 
-        float delta = input * turnSpeed * Time.deltaTime;   // degrees this frame
+        float speed = turnSpeed * (selected == 2 ? phaseSpeedMult : 1f);
+        if (Input.GetKey(KeyCode.LeftShift)) speed *= fineMult;
+        float delta = input * speed * Time.deltaTime;   // degrees this frame
         float before = ang[selected];
 
         if (selected == 2) ang[selected] = Mathf.Repeat(ang[selected] + delta, 360f);
@@ -157,6 +188,31 @@ public class WavePuzzle : MonoBehaviour
             Debug.Log($"Error: {ErrorPercent:F1}%  (A {AmpErr:F1}  F {FreqErr:F1}  P {PhaseErr:F1})");
     }
 
+    void FadeUI()
+    {
+        if (!uiRoot) return;
+        float step = Time.unscaledDeltaTime / Mathf.Max(0.01f, fadeTime);
+
+        rootA = Mathf.MoveTowards(rootA, (isActive && !solved) ? 1f : 0f, step);
+        uiRoot.alpha = rootA;
+        uiRoot.blocksRaycasts = false;
+        uiRoot.interactable = false;
+
+        for (int i = 0; i < knobPanels.Length && i < 3; i++)
+        {
+            if (!knobPanels[i]) continue;
+            panelA[i] = Mathf.MoveTowards(panelA[i], i == selected ? 1f : 0f, step);
+            knobPanels[i].alpha = panelA[i];
+        }
+    }
+
+    void Highlight()
+    {
+        if (knobOutlines == null) return;
+        for (int i = 0; i < knobOutlines.Length; i++)
+            if (knobOutlines[i]) knobOutlines[i].enabled = isActive && !solved && i == selected;
+    }
+
     void ApplyAll()
     {
         // shader
@@ -173,7 +229,7 @@ public class WavePuzzle : MonoBehaviour
             knobs[i].localRotation = baseRot[i] * Quaternion.AngleAxis(a, knobAxis);
         }
 
-        // hum: pitch follows frequency, volume rises as error drops
+        // hum: pitch follows frequency, volume follows amplitude
         if (hum)
         {
             float aT = Mathf.InverseLerp(ampRange.x, ampRange.y, Amp);
@@ -188,6 +244,7 @@ public class WavePuzzle : MonoBehaviour
         if (ErrorPercent > tolerancePercent) return;
 
         solved = true;
+        Highlight();
 
         // snap knobs to exact target angles
         ang[0] = Mathf.Lerp(minAngle, maxAngle, Mathf.InverseLerp(ampRange.x, ampRange.y, targetAmp));
