@@ -7,7 +7,7 @@ public class Interactable : MonoBehaviour, IInteractable
     [SerializeField] private Outline outline;
     [SerializeField] private UnityEvent onInteract;
     [SerializeField] private string interactionPrompt = "Press E to interact";
-    [SerializeField] private UI promptUi; // optional: auto-found if empty
+    [SerializeField] private UI promptUi; 
     [SerializeField] private InteractableType interactionType;
 
     private static UI cachedUi;
@@ -25,8 +25,7 @@ public class Interactable : MonoBehaviour, IInteractable
         if (promptUi != null) return;
 
         if (cachedUi == null)
-            cachedUi = FindFirstObjectByType<UI>(FindObjectsInactive.Include); // Unity 2023+/6
-                                                                               // cachedUi = FindObjectOfType<UI>(true);                          // older Unity
+            cachedUi = FindFirstObjectByType<UI>(FindObjectsInactive.Include); 
 
         promptUi = cachedUi;
 

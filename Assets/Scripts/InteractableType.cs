@@ -9,7 +9,11 @@ public enum InteractableType
 
     Interact,
 
-    Restart
+    Restart,
+
+    Locked,
+
+    UnLocked
 
 
 }

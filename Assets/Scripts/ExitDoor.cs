@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -23,14 +24,19 @@ public class ExitDoor : MonoBehaviour, IInteractable
 
     [Header("Visual Feedback")]
     [SerializeField] private Outline outline;
-    [SerializeField] private InteractableType interactionType;
-    public InteractableType InteractionType => interactionType;
+    [SerializeField] private InteractableType openState;
+    [SerializeField] private InteractableType closeState;
+
+    public InteractableType InteractionType => !consumeKey ? closeState : openState;
 
     [Header("Events")]
     [Tooltip("Player has the key: play unlock sound, open animation...")]
     [SerializeField] private UnityEvent onUnlocked;
     [Tooltip("Player has no key: play locked sound, show a hint...")]
     [SerializeField] private UnityEvent onLocked;
+
+    [Header("Interaction Prompt")]
+    [SerializeField] private UI promptUi;
 
     private bool used;
 
@@ -45,17 +51,35 @@ public class ExitDoor : MonoBehaviour, IInteractable
             outline.enabled = false;
     }
 
+
     public void ShowOutline()
     {
-        if (outline != null && IsInteractable)
+        if (!IsInteractable)
+            return;
+
+        if (outline != null)
             outline.enabled = true;
+
+        if (promptUi == null)
+            promptUi = FindFirstObjectByType<UI>();
+
+        if (promptUi == null)
+            return;
+
+        PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
+        bool hasKey = inventory != null && inventory.HasItem(requiredKeyID);
+        promptUi.SetInteractionText(hasKey ? "Press E to open" : "Locked");
     }
 
     public void HideOutline()
     {
         if (outline != null)
             outline.enabled = false;
+
+        if (promptUi != null)
+            promptUi.ClearInteractionText();
     }
+
 
     public void Interact()
     {

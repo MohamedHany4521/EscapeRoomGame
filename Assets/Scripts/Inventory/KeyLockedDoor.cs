@@ -52,7 +52,11 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
 
     [Tooltip("Interaction type used while the door is locked (cantOpen = true).")]
     [SerializeField] private InteractableType closeState;
+    [Header("Interaction Prompt")]
+    [SerializeField] private string interactionPrompt;
+    [SerializeField] private UI promptUi;
 
+    public string InteractionPrompt => interactionPrompt;
     public InteractableType InteractionType => cantOpen ? closeState : openState;
 
     private bool isOpening = false;
@@ -149,23 +153,59 @@ public class KeyLockedDoor : MonoBehaviour, IInteractable
 
     public void ShowOutline()
     {
+        if (!IsInteractable)
+            return;
+
         if (outline == null && doorPanel != null)
-        {
             outline = doorPanel.GetComponent<Outline>();
+
+        if (outline != null)
+            outline.enabled = true;
+
+        if (promptUi == null)
+            promptUi = FindFirstObjectByType<UI>();
+
+        if (promptUi == null)
+            return;
+
+        string prompt;
+        if (isOpen)
+        {
+            prompt = "Press E to close";
+        }
+        else if (cantOpen)
+        {
+            prompt = "Can't open";
+        }
+        else if (requiresKey && isLocked)
+        {
+            PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
+            prompt = inventory != null && inventory.HasItem(requiredKeyID)
+                ? GetOpenPrompt()
+                : "Locked";
+        }
+        else
+        {
+            prompt = GetOpenPrompt();
         }
 
-        if (outline != null && IsInteractable)
-        {
-            outline.enabled = true;
-        }
+        promptUi.SetInteractionText(prompt);
+    }
+
+    private string GetOpenPrompt()
+    {
+        return string.IsNullOrWhiteSpace(interactionPrompt)
+            ? "Press E to open"
+            : interactionPrompt;
     }
 
     public void HideOutline()
     {
         if (outline != null)
-        {
             outline.enabled = false;
-        }
+
+        if (promptUi != null)
+            promptUi.ClearInteractionText();
     }
 
     public void Interact()

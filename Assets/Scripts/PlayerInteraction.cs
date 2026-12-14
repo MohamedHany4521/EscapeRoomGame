@@ -12,6 +12,8 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private GameObject connectCableCursor;
     [SerializeField] private GameObject interactCursor;
     [SerializeField] private GameObject restartCursor;
+    [SerializeField] private GameObject lockedCursor;
+    [SerializeField] private GameObject unlockedCursor;
 
     [Header("Cursor pop transition")]
     [SerializeField] private float cursorFadeInDuration = 0.35f;
@@ -40,7 +42,9 @@ public class PlayerInteraction : MonoBehaviour
             examineCursor,
             connectCableCursor,
             interactCursor,
-            restartCursor
+            restartCursor, 
+            lockedCursor,
+            unlockedCursor
         };
 
         cursorGroups = new CanvasGroup[cursors.Length];
@@ -160,6 +164,14 @@ public class PlayerInteraction : MonoBehaviour
                 case InteractableType.Restart:
                     cursor = restartCursor;
                     break;
+                case InteractableType.Locked:
+                    cursor = lockedCursor;
+                    break;
+                case InteractableType.UnLocked:
+                    cursor = unlockedCursor;
+                    break;
+
+
             }
         }
 

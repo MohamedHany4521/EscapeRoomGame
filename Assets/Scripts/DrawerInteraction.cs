@@ -22,7 +22,7 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
     [Header("Interaction Feedback")]
     [Tooltip("Assign the same UI component used by Interactable. If empty, the drawer looks for an active UI in the scene when feedback is needed.")]
     [SerializeField] private UI promptUi;
-    [SerializeField] private string interactionPrompt = "Press E to interact";
+    [SerializeField] private string interactionPrompt = "Open it";
 
     [Header("State")]
     [Tooltip("Current open state of the drawer.")]
@@ -232,12 +232,17 @@ public class DrawerInteraction : MonoBehaviour, IInteractable
     public void ShowOutline()
     {
         if (outline != null)
-        {
             outline.enabled = true;
-            promptUi.SetInteractionText(interactionPrompt);
-            isShowingFeedback = true;
 
-        }
+        if (promptUi == null)
+            promptUi = FindFirstObjectByType<UI>();
+
+        if (promptUi == null)
+            return;
+
+        string prompt = isOpen ? "Close it" : interactionPrompt;
+        promptUi.SetInteractionText(prompt);
+        isShowingFeedback = true;
     }
 
     public void HideOutline()
