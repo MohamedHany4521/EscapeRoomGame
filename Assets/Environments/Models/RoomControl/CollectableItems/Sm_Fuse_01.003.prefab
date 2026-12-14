@@ -30,13 +30,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6450830202073185249}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: -0.40854162, y: 0.4083804, z: -0.5771428, w: 0.57725686}
   m_LocalPosition: {x: -1.2563107, y: 0.604, z: 4.5702}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 140, y: 140, z: 140}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -0.016, y: 70.571, z: -90}
 --- !u!33 &5538760886364629543
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -140,7 +140,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 1
-  interactionPrompt: Press E to interact
+  interactionPrompt: Press E to collect
   promptUi: {fileID: 0}
   interactionType: 2
 --- !u!65 &7438476211302527137

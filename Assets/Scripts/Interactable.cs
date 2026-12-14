@@ -7,14 +7,32 @@ public class Interactable : MonoBehaviour, IInteractable
     [SerializeField] private Outline outline;
     [SerializeField] private UnityEvent onInteract;
     [SerializeField] private string interactionPrompt = "Press E to interact";
-    [SerializeField] private UI promptUi; 
+    [SerializeField] private UI promptUi; // optional: auto-found if empty
     [SerializeField] private InteractableType interactionType;
 
+    private static UI cachedUi;
     private bool isInvoking;
 
     public string InteractionPrompt => interactionPrompt;
     public virtual bool IsInteractable => isActiveAndEnabled;
     public InteractableType InteractionType => interactionType;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => cachedUi = null;
+
+    private void Awake()
+    {
+        if (promptUi != null) return;
+
+        if (cachedUi == null)
+            cachedUi = FindFirstObjectByType<UI>(FindObjectsInactive.Include); // Unity 2023+/6
+                                                                               // cachedUi = FindObjectOfType<UI>(true);                          // older Unity
+
+        promptUi = cachedUi;
+
+        if (promptUi == null)
+            Debug.LogWarning($"{name}: no UI script found in scene", this);
+    }
 
     private void OnEnable()
     {
@@ -36,27 +54,23 @@ public class Interactable : MonoBehaviour, IInteractable
 
     public void ShowOutline()
     {
-        if (outline != null && promptUi != null)
-        {
+        if (outline != null)
             outline.enabled = true;
-            promptUi.SetInteractionText(interactionPrompt);
-        }
 
+        if (promptUi != null)
+            promptUi.SetInteractionText(interactionPrompt);
     }
 
     public void HideOutline()
     {
-        if (outline != null && promptUi != null)
-        {
+        if (outline != null)
             outline.enabled = false;
+
+        if (promptUi != null)
             promptUi.ClearInteractionText();
-        }
-            
     }
 
-
     public virtual void Interact()
-
     {
         if (!IsInteractable || isInvoking)
             return;

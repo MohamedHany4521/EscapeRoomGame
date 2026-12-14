@@ -29,6 +29,8 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string interactionPrompt = "Press E to interact";
     [SerializeField] private UI promptUi;
 
+    private string defaultInteractionPrompt;
+    private bool isPromptShown;
 
     public string InteractionPrompt => interactionPrompt;
     public Transform FocusPoint
@@ -64,6 +66,8 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
 
     private void Awake()
     {
+        defaultInteractionPrompt = interactionPrompt;
+
         EnsureFocusPoint();
 
         if (outline == null)
@@ -101,7 +105,7 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
 
         // 2. Auto-generate default FocusPoint in front of the puzzle
         GameObject fpObj = new GameObject("FocusPoint");
-        
+
         Transform targetT = focusTarget != null ? focusTarget : transform;
         Vector3 targetCenter = targetT.position;
         Collider col = targetT.GetComponentInChildren<Collider>();
@@ -128,7 +132,10 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
         if (outline != null && IsInteractable)
         {
             outline.enabled = true;
-            promptUi?.SetInteractionText(interactionPrompt);
+            isPromptShown = true;
+
+            if (promptUi != null)
+                promptUi.SetInteractionText(interactionPrompt);
         }
     }
 
@@ -137,7 +144,10 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
         if (outline != null)
             outline.enabled = false;
 
-        promptUi?.ClearInteractionText();
+        isPromptShown = false;
+
+        if (promptUi != null)
+            promptUi.ClearInteractionText();
     }
 
     public void Interact()
@@ -176,4 +186,18 @@ public class PuzzleInteractable : MonoBehaviour, IInteractable
     {
         focusTarget = target;
     }
+
+    // ---- Interaction prompt ----
+
+    /// <summary>Changes the prompt text. Updates the UI live if it's currently showing.</summary>
+    public void SetInteractionPrompt(string newPrompt)
+    {
+        interactionPrompt = newPrompt;
+
+        if (isPromptShown && promptUi != null)
+            promptUi.SetInteractionText(interactionPrompt);
+    }
+
+    /// <summary>Restores the prompt set in the Inspector.</summary>
+    public void ResetInteractionPrompt() => SetInteractionPrompt(defaultInteractionPrompt);
 }
