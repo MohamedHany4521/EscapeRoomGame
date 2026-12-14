@@ -531,7 +531,7 @@ MonoBehaviour:
   targetAmp: 0.3
   targetFreq: 4
   targetPhase: 0.25
-  tolerancePercent: 4.3
+  tolerancePercent: 6
   logError: 0
   sfx: {fileID: 731003838}
   hum: {fileID: 22014629}
@@ -10226,6 +10226,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1933958057}
+    - targetCorrespondingSourceObject: {fileID: 1516517734453928374, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217448980}
+    - targetCorrespondingSourceObject: {fileID: 1516517734453928374, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217448981}
+    - targetCorrespondingSourceObject: {fileID: 1516517734453928374, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217448983}
+    - targetCorrespondingSourceObject: {fileID: 1516517734453928374, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217448982}
   m_SourcePrefab: {fileID: 100100000, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
 --- !u!1 &566752063 stripped
 GameObject:
@@ -17479,6 +17491,101 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1 &1217448976 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1516517734453928374, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+  m_PrefabInstance: {fileID: 566752062}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1217448977 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8664676259404600955, guid: 77651fbc5f9e273409bf14a4434ca048, type: 3}
+  m_PrefabInstance: {fileID: 566752062}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1217448980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217448976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2ce768a9e44b73a964b543c8f76ef1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomRestartButton
+  buttonTop: {fileID: 1217448977}
+  pressDistance: -0.00025
+  pressDuration: 0.15
+--- !u!65 &1217448981
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217448976}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0008499382, y: 0.00018815168, z: 0.0008499386}
+  m_Center: {x: -0.013820233, y: -0.0006384037, z: 0.00052808144}
+--- !u!114 &1217448982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217448976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ea6fd1994c6104b9f55c9c4d63986e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  outline: {fileID: 1217448983}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1217448980}
+        m_TargetAssemblyTypeName: RoomRestartButton, Assembly-CSharp
+        m_MethodName: Interact
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  interactionPrompt: Press E to interact
+  promptUi: {fileID: 1392667618}
+  interactionType: 6
+--- !u!114 &1217448983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217448976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27be7368c4e1f444fb2bffde0f7c34ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1219706024 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9019143872581507833, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
@@ -26029,7 +26136,7 @@ MonoBehaviour:
   - {fileID: 1873656112}
   - {fileID: 258475879}
   _minutes: 15
-  _seconds: 2
+  _seconds: 1
   _loseSceneName: LoseScreen
   _fadeOutDuration: 2.5
   _fadeInDuration: 2

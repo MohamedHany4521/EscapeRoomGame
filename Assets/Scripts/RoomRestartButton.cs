@@ -1,3 +1,4 @@
+
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -25,8 +26,8 @@ public class RoomRestartButton : MonoBehaviour
             buttonTopStartPosition = buttonTop.localPosition;
         }
 
-
         roomSceneBuildIndex = gameObject.scene.buildIndex;
+
         if (roomSceneBuildIndex < 0)
         {
             Debug.Log(
@@ -60,14 +61,25 @@ public class RoomRestartButton : MonoBehaviour
 
     private IEnumerator PressAndRestartRoom()
     {
-        Vector3 pressedPosition = buttonTopStartPosition + Vector3.left * pressDistance;
+        // Move button downward on Y-axis
+        Vector3 pressedPosition =
+            buttonTopStartPosition + Vector3.down * pressDistance;
+
         yield return AnimateButton(buttonTopStartPosition, pressedPosition);
         yield return AnimateButton(pressedPosition, buttonTopStartPosition);
 
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(roomSceneBuildIndex, LoadSceneMode.Single);
+        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(
+            roomSceneBuildIndex,
+            LoadSceneMode.Single
+        );
+
         if (loadOperation == null)
         {
-            Debug.LogError("RoomRestartButton: Unity could not start loading the current room.", this);
+            Debug.LogError(
+                "RoomRestartButton: Unity could not start loading the current room.",
+                this
+            );
+
             restartQueued = false;
             restartCoroutine = null;
         }
@@ -81,8 +93,15 @@ public class RoomRestartButton : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
+
             float progress = Mathf.Clamp01(elapsed / duration);
-            buttonTop.localPosition = Vector3.Lerp(start, end, Mathf.SmoothStep(0f, 1f, progress));
+
+            buttonTop.localPosition = Vector3.Lerp(
+                start,
+                end,
+                Mathf.SmoothStep(0f, 1f, progress)
+            );
+
             yield return null;
         }
 
