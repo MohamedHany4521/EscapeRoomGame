@@ -524,7 +524,7 @@ MonoBehaviour:
   maxAngle: 135
   invertKnob: 1
   knobAxis: {x: 0, y: 1, z: 0}
-  ampRange: {x: 0, y: 0.45}
+  ampRange: {x: 0.08, y: 0.45}
   freqRange: {x: 1, y: 8}
   randomizeTarget: 1
   minSeparationPercent: 25
@@ -4465,7 +4465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5686080353491454491, guid: c9f316f3cc9cff745aaf7cc60a98ebba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.509
+      value: -6.4187
       objectReference: {fileID: 0}
     - target: {fileID: 5686080353491454491, guid: c9f316f3cc9cff745aaf7cc60a98ebba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8579,7 +8579,8 @@ MonoBehaviour:
   optionsPanel: {fileID: 0}
   creditsPanel: {fileID: 568462302}
   pauseKey: 27
-  disableWhilePaused: []
+  disableWhilePaused:
+  - {fileID: 530037624}
   mainMenuSceneName: MainMenu
   fadeOutDuration: 1.5
   fadeInDuration: 1.5
@@ -9353,6 +9354,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 7389954052486598493, guid: ecb41aac61c3be5479e2ef677bb58be5, type: 3}
   m_PrefabInstance: {fileID: 530037619}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &530037624 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2684508740913028420, guid: ecb41aac61c3be5479e2ef677bb58be5, type: 3}
+  m_PrefabInstance: {fileID: 530037619}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530037620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 441c40f091780974ca700e55ad4f5194, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &531285517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21456,7 +21468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.062
+      value: 0.234
       objectReference: {fileID: 0}
     - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
       propertyPath: m_LocalPosition.y
@@ -21464,7 +21476,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.307
+      value: -0.646
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.57512915
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000046850186
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.81806266
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.000000066639714
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291460997423930385, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 109.783
       objectReference: {fileID: 0}
     - target: {fileID: 6721992597810065892, guid: 77b899764d3e75e499ed87f176babb66, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22943,7 +22975,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3989753827780124686, guid: 71fd67d20b355d94ab9f1e0ac9734463, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.509
+      value: -6.4187
       objectReference: {fileID: 0}
     - target: {fileID: 3989753827780124686, guid: 71fd67d20b355d94ab9f1e0ac9734463, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24372,7 +24404,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8300016844354894518, guid: 60fd16fc10744054a9a3a9c34b8382c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.509
+      value: -6.4187
       objectReference: {fileID: 0}
     - target: {fileID: 8300016844354894518, guid: 60fd16fc10744054a9a3a9c34b8382c0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27083,7 +27115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5539244032377362667, guid: 0e919b1b1c052fc49a4addfac1cc7f3c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.509
+      value: -6.4187
       objectReference: {fileID: 0}
     - target: {fileID: 5539244032377362667, guid: 0e919b1b1c052fc49a4addfac1cc7f3c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -28328,7 +28360,7 @@ Transform:
   m_GameObject: {fileID: 2090054578}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5682785, y: 0.56827873, z: 0.42078424, w: 0.4207844}
-  m_LocalPosition: {x: -0.0485, y: -0.0012, z: 0.009}
+  m_LocalPosition: {x: -0.05408, y: 0.0001, z: 0.009}
   m_LocalScale: {x: 1.2034727, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29789,7 +29821,7 @@ MonoBehaviour:
   doorFrameCollider: {fileID: 3469287837227850621}
   outline: {fileID: 8789678050252792790}
   rotationAxis: {x: 0, y: 0, z: 1}
-  openAngle: -110
+  openAngle: -100
   openDuration: 1.2
   isLocked: 0
   isOpen: 0
