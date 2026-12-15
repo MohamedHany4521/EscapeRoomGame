@@ -16222,7 +16222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawerInteraction
   drawerTransform: {fileID: 949215735}
-  drawerCollider: {fileID: 949215739}
+  drawerCollider: {fileID: 949215743}
   outline: {fileID: 949215740}
   promptUi: {fileID: 1392667618}
   interactionPrompt: Press E to open
@@ -16236,27 +16236,6 @@ MonoBehaviour:
   slideDistance: 0.2
   slideDuration: 1
   interactionType: 2
---- !u!65 &949215739
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 949215734}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.002349618, y: 0.0035133755, z: 0.0011154544}
-  m_Center: {x: -0.003923447, y: -0.0036773551, z: -0.00063165836}
 --- !u!114 &949215740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16275,6 +16254,28 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!64 &949215743
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949215734}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4199408517915533377, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
 --- !u!1 &949914294
 GameObject:
   m_ObjectHideFlags: 0
@@ -18844,27 +18845,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1423294196841099616, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
   m_PrefabInstance: {fileID: 1807024347}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &1219706028
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1219706024}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0023496163, y: 0.0035133755, z: 0.0011154544}
-  m_Center: {x: -0.0039380905, y: -0.0036773551, z: 0.00048379615}
 --- !u!114 &1219706029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18878,7 +18858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawerInteraction
   drawerTransform: {fileID: 1219706025}
-  drawerCollider: {fileID: 1219706028}
+  drawerCollider: {fileID: 1219706033}
   outline: {fileID: 1219706030}
   promptUi: {fileID: 1392667618}
   interactionPrompt: Press E to open
@@ -18910,6 +18890,28 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!64 &1219706033
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219706024}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8697872251707299465, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
 --- !u!64 &1222689727
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23800,15 +23802,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalScale.x
-      value: 99.9855
+      value: 91.344025
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 99.9855
+      value: 91.344025
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalScale.z
-      value: 99.9855
+      value: 91.344025
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23816,7 +23818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.423
+      value: -0.45000002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e9d2ff3d1325f5943a76fe7f4dd56ea6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26051,15 +26053,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 100.44247
+      value: 91.761505
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalScale.y
-      value: 100.44247
+      value: 91.761505
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalScale.z
-      value: 100.44247
+      value: 91.761505
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26067,7 +26069,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.401
+      value: -0.446
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1b6bf307879d59041860cc4828a945d2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26485,10 +26487,10 @@ PrefabInstance:
       addedObject: {fileID: 1807024350}
     - targetCorrespondingSourceObject: {fileID: -119813358221312048, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1807024353}
+      addedObject: {fileID: 1807024354}
     - targetCorrespondingSourceObject: {fileID: -119813358221312048, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1807024354}
+      addedObject: {fileID: 1807024357}
     - targetCorrespondingSourceObject: {fileID: -8551488792858357273, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1526447028}
@@ -26500,22 +26502,22 @@ PrefabInstance:
       addedObject: {fileID: 1526447031}
     - targetCorrespondingSourceObject: {fileID: 2726029033549078969, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 949215739}
-    - targetCorrespondingSourceObject: {fileID: 2726029033549078969, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 949215738}
     - targetCorrespondingSourceObject: {fileID: 2726029033549078969, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 949215740}
+    - targetCorrespondingSourceObject: {fileID: 2726029033549078969, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 949215743}
     - targetCorrespondingSourceObject: {fileID: -9019143872581507833, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1219706029}
     - targetCorrespondingSourceObject: {fileID: -9019143872581507833, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1219706028}
+      addedObject: {fileID: 1219706030}
     - targetCorrespondingSourceObject: {fileID: -9019143872581507833, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1219706030}
+      addedObject: {fileID: 1219706033}
   m_SourcePrefab: {fileID: 100100000, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
 --- !u!4 &1807024348 stripped
 Transform:
@@ -26540,7 +26542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawerInteraction
   drawerTransform: {fileID: 1807024348}
-  drawerCollider: {fileID: 1807024353}
+  drawerCollider: {fileID: 1807024357}
   outline: {fileID: 1807024354}
   promptUi: {fileID: 1392667618}
   interactionPrompt: Press E to open
@@ -26554,27 +26556,6 @@ MonoBehaviour:
   slideDistance: 0.2
   slideDuration: 1
   interactionType: 2
---- !u!65 &1807024353
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1807024349}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.002349617, y: 0.003513375, z: 0.0011154544}
-  m_Center: {x: -0.003908802, y: -0.0036773551, z: -0.002862567}
 --- !u!114 &1807024354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26593,6 +26574,28 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!64 &1807024357
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807024349}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8287344989451599489, guid: b4b5dae2299ea974caa7595572c9715a, type: 3}
 --- !u!1 &1810408236 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4495010378093915622, guid: 942e13c15eeb5f74580cb8e2da2c8562, type: 3}
